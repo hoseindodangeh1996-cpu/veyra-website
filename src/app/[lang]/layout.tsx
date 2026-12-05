@@ -1,0 +1,75 @@
+import type { Metadata, Viewport } from "next";
+import { notFound } from "next/navigation";
+import { Inter, Noto_Sans_Armenian, Unbounded, Vazirmatn } from "next/font/google";
+import "../globals.css";
+import { isLocale, localeMeta, locales, publishedLocales } from "@/i18n/config";
+import { getDictionary } from "@/i18n/get-dictionary";
+import { serviceSlugs } from "@/content/services";
+import { site } from "@/content/site";
+import { asset } from "@/lib/asset";
+import { Header } from "@/components/layout/header";
+import { Footer } from "@/components/layout/footer";
+import { MotionRoot } from "@/components/motion/motion-root";
+
+const unbounded = Unbounded({ subsets: ["latin", "cyrillic"], weight: ["400", "500", "700"], variable: "--font-unbounded", display: "swap" });
+const inter = Inter({ subsets: ["latin", "cyrillic"], variable: "--font-inter", display: "swap" });
+const armenian = Noto_Sans_Armenian({ subsets: ["armenian"], weight: ["400", "500", "700"], variable: "--font-armenian", display: "swap", preload: false });
+const persian = Vazirmatn({ subsets: ["arabic"], weight: ["400", "500", "700"], variable: "--font-persian", display: "swap", preload: false });
+
+export function generateStaticParams() {
+  return locales.map((lang) => ({ lang }));
+}
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  icons: { icon: asset("/favicon.svg") },
+  ...(site.googleSiteVerification ? { verification: { google: site.googleSiteVerification } } : {}),
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0b0b0c",
+  colorScheme: "dark light",
+};
+
+/** Runs before paint: applies the saved theme (default dark) and enables reveal animations only when motion is allowed. */
+const motionBootstrap = `(function(){try{var d=document.documentElement;var th=localStorage.getItem('veyra-theme');d.dataset.theme=th==='light'?'light':'dark';if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('reduce-motion')}else{d.classList.add('motion-ok')}}catch(e){}})();`;
+
+export default async function LocaleLayout({ children, params }: { children: React.ReactNode; params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+  const dict = await getDictionary(lang);
+  const meta = localeMeta[lang];
+
+  const services = serviceSlugs.map((slug) => ({ slug, name: dict.services[slug].name }));
+  const languages = publishedLocales.includes(lang) ? publishedLocales : [...publishedLocales, lang];
+
+  return (
+    <html
+      lang={meta.htmlLang}
+      dir={meta.dir}
+      className={`${unbounded.variable} ${inter.variable} ${armenian.variable} ${persian.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: motionBootstrap }} />
+      </head>
+      <body className="min-h-dvh bg-ink text-paper">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-signal focus:px-4 focus:py-2 focus:text-ink"
+        >
+          {dict.nav.skip}
+        </a>
+        <Header
+          lang={lang}
+          nav={dict.nav}
+          services={services}
+          languages={languages.map((l) => ({ code: l, label: localeMeta[l].label, short: localeMeta[l].short }))}
+        />
+        <main id="main">{children}</main>
+        <Footer lang={lang} dict={dict} />
+        <MotionRoot />
+      </body>
+    </html>
+  );
+}

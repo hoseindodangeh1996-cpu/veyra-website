@@ -1,0 +1,266 @@
+import Link from "next/link";
+import Image from "next/image";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { isLocale, t, type Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/get-dictionary";
+import { serviceConfig, serviceSlugs, type ServiceSlug } from "@/content/services";
+import { projects } from "@/content/projects";
+import { photos, type PhotoKey } from "@/content/media";
+import { buildMetadata, organizationSchema } from "@/lib/seo";
+import { JsonLd } from "@/components/ui/json-ld";
+import { asset } from "@/lib/asset";
+import { Photo } from "@/components/ui/photo";
+import { ButtonLink, CtaBand, SectionHeading, ServiceIcon } from "@/components/ui/primitives";
+import { HeroTeaser } from "@/components/motion/hero-teaser";
+import { ProcessTimeline } from "@/components/motion/process-timeline";
+import { BrowserShot, ProjectCard } from "@/components/sections/project-card";
+
+type Props = { params: Promise<{ lang: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isLocale(lang)) return {};
+  const d = await getDictionary(lang);
+  return buildMetadata({ locale: lang, path: "", ...d.meta.home });
+}
+
+/** Visual for each service card: a studio photo or a real project screenshot. */
+const serviceVisual: Record<ServiceSlug, { photo: PhotoKey } | { shot: string }> = {
+  "branding-design": { photo: "logoSketch" },
+  "content-production": { photo: "studioSetup" },
+  "web-software-development": { shot: asset("/work/shots/hostel.webp") },
+  "seo-digital-marketing": { shot: asset("/work/shots/seyedcolor.webp") },
+  "business-automation": { shot: asset("/work/shots/newtab.webp") },
+};
+
+const teaserPhotos: PhotoKey[] = ["tripodSoftboxes", "studioWide", "mic", "editing", "logoSketch"];
+
+export default async function HomePage({ params }: Props) {
+  const { lang: raw } = await params;
+  if (!isLocale(raw)) notFound();
+  const lang: Locale = raw;
+  const d = await getDictionary(lang);
+  const href = (p = "") => `/${lang}${p}`;
+  const serviceNames = serviceSlugs.map((s) => d.services[s].name);
+  const featured = projects.filter((p) => p.featured).slice(0, 4);
+
+  const slides = teaserPhotos.map((key, i) => ({
+    src: photos[key].src,
+    alt: t(photos[key].alt, lang),
+    tag: d.teaser.slides[i].tag,
+    line: d.teaser.slides[i].line,
+  }));
+
+  const gearTiles: { id: PhotoKey; item: keyof typeof d.gear.items; className: string }[] = [
+    { id: "tripodSoftboxes", item: "tripod", className: "col-span-2 row-span-2" },
+    { id: "cameraTripod", item: "camera", className: "col-span-1 row-span-1" },
+    { id: "studioWide", item: "light", className: "col-span-1 row-span-1" },
+    { id: "mic", item: "mic", className: "col-span-1 row-span-1" },
+    { id: "logoSketch", item: "design", className: "col-span-1 row-span-1" },
+    { id: "editing", item: "editing", className: "col-span-2 row-span-1" },
+  ];
+
+  return (
+    <>
+      <JsonLd data={organizationSchema(lang, d.meta.home.description)} />
+
+      {/* 1 — HERO / STUDIO TEASER */}
+      <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden">
+        <HeroTeaser slides={slides} labels={{ label: d.teaser.label, pause: d.teaser.pause, play: d.teaser.play }} sampleLabel={d.common.samplePhoto} />
+        <div className="container-x relative z-10 flex flex-1 flex-col justify-center pt-[calc(var(--header-h)+3rem)] pb-28">
+          <p className="eyebrow page-in mb-8 !text-paper/70">{d.hero.eyebrow}</p>
+          <h1 className="max-w-5xl font-display text-mega font-bold leading-[0.9] tracking-[-0.055em]">
+            {d.hero.title.map((w, i) => (
+              <span key={i} className="hero-word me-[0.22em] last:text-signal" style={{ ["--i" as string]: i }}>
+                <span>{w}</span>
+              </span>
+            ))}
+          </h1>
+          <p className="page-in mt-10 max-w-xl text-lg leading-relaxed text-paper/80 [animation-delay:.6s] md:text-xl">{d.hero.sub}</p>
+          <div className="page-in mt-10 flex flex-wrap gap-3 [animation-delay:.8s]">
+            <ButtonLink href={href("/services")}>{d.hero.ctaPrimary}</ButtonLink>
+            <ButtonLink href={href("/contact")} variant="ghost" className="backdrop-blur">{d.hero.ctaSecondary}</ButtonLink>
+          </div>
+        </div>
+        <div className="container-x relative z-10 flex items-end justify-between gap-6 border-t border-line/10 py-6 text-xs uppercase tracking-[0.14em] text-paper/60">
+          <span>{d.hero.location}</span>
+          <a href="#studio" className="flex items-center gap-2 hover:text-paper">
+            {d.hero.scroll} <ArrowDown className="size-3.5 animate-bounce motion-reduce:animate-none" aria-hidden />
+          </a>
+        </div>
+      </section>
+
+      {/* Marquee */}
+      <div aria-hidden className="overflow-hidden border-y border-line/10 bg-ink-2 py-5" dir="ltr">
+        <div className="marquee-track flex w-max gap-12 whitespace-nowrap font-display text-2xl font-medium tracking-[-0.02em] text-paper/80 md:text-3xl">
+          {[...serviceNames, ...serviceNames, ...serviceNames, ...serviceNames].map((n, i) => (
+            <span key={i} className="flex items-center gap-12">
+              {n} <span className="text-signal">✦</span>
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* 2 — INSIDE THE STUDIO (gear mosaic) */}
+      <section id="studio" data-nav="studio" className="scroll-mt-20 py-28 md:py-36">
+        <div className="container-x">
+          <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+            <SectionHeading eyebrow={d.gear.eyebrow} title={d.gear.title} intro={d.gear.intro} />
+            <ButtonLink href={href("/studio")} variant="ghost">{d.home.studioCta}</ButtonLink>
+          </div>
+          <div className="mt-16 grid auto-rows-[11rem] grid-cols-2 gap-3 md:auto-rows-[15rem] md:grid-cols-4">
+            {gearTiles.map((tile, i) => {
+              const item = d.gear.items[tile.item];
+              return (
+                <figure key={tile.id} data-reveal style={{ ["--i" as string]: i }} className={`group relative overflow-hidden ${tile.className}`}>
+                  <Photo
+                    id={tile.id}
+                    lang={lang}
+                    sampleLabel={d.common.samplePhoto}
+                    showTag={false}
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    className="absolute inset-0"
+                    imgClassName="transition-transform duration-[1.4s] ease-[var(--ease-out-expo)] group-hover:scale-105"
+                  />
+                  <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" />
+                  <figcaption className="absolute inset-x-0 bottom-0 p-4 md:p-5">
+                    <span className="caption-mono block text-signal">{String(i + 1).padStart(2, "0")} — {item.title}</span>
+                    <span className="mt-1 hidden max-w-xs text-sm text-paper/75 md:block">{item.text}</span>
+                  </figcaption>
+                </figure>
+              );
+            })}
+          </div>
+          <p className="caption-mono mt-4 text-paper/40">{d.gear.note}</p>
+        </div>
+      </section>
+
+      {/* 3 — SERVICES (image cards) */}
+      <section data-nav="services" className="border-t border-line/10 py-28 md:py-36">
+        <div className="container-x">
+          <SectionHeading eyebrow={d.home.servicesEyebrow} title={d.home.servicesTitle} intro={d.home.servicesIntro} />
+          <div className="mt-16 grid gap-x-4 gap-y-10 md:grid-cols-6">
+            {serviceSlugs.map((slug, i) => {
+              const s = d.services[slug];
+              const c = serviceConfig[slug];
+              const v = serviceVisual[slug];
+              return (
+                <Link
+                  key={slug}
+                  href={href(`/services/${slug}`)}
+                  data-reveal
+                  style={{ ["--i" as string]: i }}
+                  className={`group block ${i < 2 ? "md:col-span-3" : "md:col-span-2"}`}
+                >
+                  <div className={`relative overflow-hidden rounded-2xl ${i < 2 ? "aspect-[16/11]" : "aspect-[4/3]"}`}>
+                    {"photo" in v ? (
+                      <Photo id={v.photo} lang={lang} sampleLabel={d.common.samplePhoto} className="absolute inset-0" imgClassName="transition-transform duration-[1.4s] ease-[var(--ease-out-expo)] group-hover:scale-105" />
+                    ) : (
+                      <Image src={v.shot} alt={s.name} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-top transition-transform duration-[1.4s] ease-[var(--ease-out-expo)] group-hover:scale-105" />
+                    )}
+                    <div aria-hidden className="absolute inset-0 bg-ink/10 transition-colors duration-500 group-hover:bg-ink/0" />
+                    <span className="absolute start-4 top-4 flex items-center gap-2 bg-ink/70 px-3 py-1.5 text-xs text-paper backdrop-blur">
+                      <ServiceIcon name={c.icon} className="size-3.5 text-signal" /> {c.index}
+                    </span>
+                  </div>
+                  <div className="mt-4 flex items-start justify-between gap-4">
+                    <p className="max-w-xs text-sm text-paper/55">{s.short}</p>
+                    <h3 className="flex items-center gap-2 text-end font-display text-xl font-medium tracking-[-0.02em] transition-colors group-hover:text-signal md:text-2xl">
+                      {s.name}
+                      <ArrowUpRight className="size-4 shrink-0 transition-transform group-hover:-translate-y-0.5 rtl:-scale-x-100" aria-hidden />
+                    </h3>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 4 — BRAND BUILDING PROCESS */}
+      <section data-nav="services" className="border-t border-line/10 bg-ink-2">
+        <ProcessTimeline steps={d.home.steps} eyebrow={d.home.processEyebrow} title={d.home.processTitle} intro={d.home.processIntro} />
+      </section>
+
+      {/* 5 — WEB & TECHNOLOGY (real screenshots) */}
+      <section data-nav="services" className="overflow-hidden py-28 md:py-36">
+        <div className="container-x grid gap-16 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-5">
+            <SectionHeading eyebrow={d.home.techEyebrow} title={d.home.techTitle} intro={d.home.techText} />
+            <ul className="mt-10 grid gap-px bg-line/10 sm:grid-cols-2">
+              {d.home.techItems.map((item, i) => (
+                <li key={item.title} data-reveal style={{ ["--i" as string]: i }} className="bg-ink p-5">
+                  <ServiceIcon name={(["code", "code", "search", "cog"] as const)[i]} className="mb-4 size-5 text-signal" />
+                  <h3 className="font-display text-base font-medium">{item.title}</h3>
+                  <p className="mt-1 text-sm text-paper/60">{item.text}</p>
+                </li>
+              ))}
+            </ul>
+            <ButtonLink href={href("/services/web-software-development")} variant="ghost" className="mt-10">{d.home.techCta}</ButtonLink>
+          </div>
+          <div className="relative lg:col-span-7" dir="ltr">
+            <div data-reveal className="w-[88%]">
+              <BrowserShot src={asset("/work/shots/newtab.webp")} alt="Yerevan New Tab" tone="#1d2433" label="" />
+            </div>
+            <div data-reveal style={{ ["--i" as string]: 2 }} className="relative -mt-[22%] ms-auto w-[62%]">
+              <BrowserShot src={asset("/work/shots/dongi.webp")} alt="Բաժանիր" tone="#1e2430" label="" />
+            </div>
+            <div data-reveal style={{ ["--i" as string]: 4 }} className="absolute -bottom-6 start-[6%] w-[38%]">
+              <BrowserShot src={asset("/work/shots/pdf-toolkit.webp")} alt="AI PDF Toolkit" tone="#1a1f26" label="" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6 — SELECTED PROJECTS */}
+      <section data-nav="work" className="border-t border-line/10 py-28 md:py-36">
+        <div className="container-x">
+          <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+            <SectionHeading eyebrow={d.home.workEyebrow} title={d.home.workTitle} intro={d.home.workText} />
+            <ButtonLink href={href("/work")} variant="ghost">{d.common.viewAll}</ButtonLink>
+          </div>
+          <div className="mt-20 grid gap-x-8 gap-y-16 md:grid-cols-2">
+            {featured.map((p, i) => <ProjectCard key={p.slug} project={p} lang={lang} d={d} offset={i % 2 === 1} />)}
+          </div>
+        </div>
+      </section>
+
+      {/* 7 — WHY VEYRA */}
+      <section data-nav="about" className="bg-ink-2 py-28 md:py-36">
+        <div className="container-x">
+          <SectionHeading eyebrow={d.home.whyEyebrow} title={d.home.whyTitle} />
+          <div className="mt-16 grid gap-px bg-line/10 md:grid-cols-2 lg:grid-cols-4">
+            {d.home.why.map((w, i) => (
+              <div key={w.title} data-reveal style={{ ["--i" as string]: i }} className="group bg-ink-2 p-8 transition-colors duration-500 hover:bg-ink-3">
+                <span className="font-display text-5xl font-bold text-line/10 transition-colors duration-500 group-hover:text-signal">0{i + 1}</span>
+                <h3 className="mt-10 font-display text-xl font-medium">{w.title}</h3>
+                <p className="mt-3 text-paper/60">{w.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 8 — OUR APPROACH */}
+      <section data-nav="about" className="py-28 md:py-36">
+        <div className="container-x">
+          <p data-reveal className="eyebrow mb-6">{d.home.approachEyebrow}</p>
+          <h2 data-reveal className="max-w-5xl font-display text-[length:var(--text-display)] font-medium leading-[0.98] tracking-[-0.04em]">{d.home.approachTitle}</h2>
+          <div className="mt-16 grid gap-12 md:grid-cols-3">
+            {d.home.approach.map((a, i) => (
+              <div key={a.title} data-reveal style={{ ["--i" as string]: i }} className="border-t border-signal pt-6">
+                <h3 className="font-display text-xl font-medium">{a.title}</h3>
+                <p className="mt-3 text-paper/60">{a.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 9 — CONTACT */}
+      <CtaBand eyebrow={d.home.contactEyebrow} title={d.home.contactTitle} text={d.home.contactText} href={href("/contact")} cta={d.nav.startProject} />
+    </>
+  );
+}

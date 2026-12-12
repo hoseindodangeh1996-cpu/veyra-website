@@ -23,7 +23,17 @@ export function generateStaticParams() {
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  icons: { icon: asset("/favicon.svg") },
+  // Tab icon in every format browsers ask for: ICO (older browsers / apps), PNG, SVG, Apple touch icon.
+  icons: {
+    icon: [
+      { url: asset("/favicon.ico"), sizes: "48x48" },
+      { url: asset("/icon-32.png"), sizes: "32x32", type: "image/png" },
+      { url: asset("/favicon.svg"), type: "image/svg+xml" },
+    ],
+    shortcut: asset("/favicon.ico"),
+    apple: { url: asset("/apple-touch-icon.png"), sizes: "180x180" },
+  },
+  manifest: asset("/site.webmanifest"),
   ...(site.googleSiteVerification ? { verification: { google: site.googleSiteVerification } } : {}),
 };
 

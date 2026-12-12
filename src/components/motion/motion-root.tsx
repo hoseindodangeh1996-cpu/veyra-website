@@ -15,12 +15,12 @@ export function MotionRoot() {
 
   useEffect(() => {
     if (!document.documentElement.classList.contains("motion-ok")) return;
-    const els = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-in)"));
+    const els = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]:not([data-in])"));
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
           if (e.isIntersecting) {
-            e.target.classList.add("is-in");
+            (e.target as HTMLElement).dataset.in = "";
             io.unobserve(e.target);
           }
         }

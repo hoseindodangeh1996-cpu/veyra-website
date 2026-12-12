@@ -32,10 +32,11 @@ export function Mark({ className = "size-8", title }: { className?: string; titl
   );
 }
 
-/** Header / footer lockup: wordmark only (the O already carries the mark). */
+/** Header / footer lockup: eye mark + wordmark (always mark first, also in RTL). */
 export function Logo({ className = "" }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center ${className}`}>
+    <span className={`inline-flex items-center gap-2.5 ${className}`} style={{ direction: "ltr" }}>
+      <Mark className="size-8 shrink-0" />
       <Wordmark className="h-[1.35rem] w-auto" />
     </span>
   );

@@ -71,7 +71,7 @@ export default async function HomePage({ params }: Props) {
         <HeroTeaser slides={slides} labels={{ label: d.teaser.label, pause: d.teaser.pause, play: d.teaser.play }} sampleLabel={d.common.samplePhoto} />
         <div className="container-x relative z-10 flex flex-1 flex-col justify-center pt-[calc(var(--header-h)+3rem)] pb-28">
           <p className="eyebrow page-in mb-8 !text-paper/70">{d.hero.eyebrow}</p>
-          <h1 className="max-w-5xl font-display text-mega font-bold leading-[0.9] tracking-[-0.055em]">
+          <h1 className="max-w-5xl font-display text-mega font-extrabold leading-[0.92] tracking-[-0.04em]">
             {d.hero.title.map((w, i) => (
               <span key={i} className="hero-word me-[0.22em] last:text-signal" style={{ ["--i" as string]: i }}>
                 <span>{w}</span>
@@ -124,10 +124,13 @@ export default async function HomePage({ params }: Props) {
                     className="absolute inset-0"
                     imgClassName="transition-transform duration-[1.4s] ease-[var(--ease-out-expo)] group-hover:scale-105"
                   />
-                  <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" />
-                  <figcaption className="absolute inset-x-0 bottom-0 p-4 md:p-5">
-                    <span className="caption-mono block text-signal">{String(i + 1).padStart(2, "0")} — {item.title}</span>
-                    <span className="mt-1 hidden max-w-xs text-sm text-paper/75 md:block">{item.text}</span>
+                  <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/35 to-transparent" />
+                  <figcaption className="absolute inset-x-0 bottom-0 p-4 [text-shadow:0_1px_14px_color-mix(in_oklab,var(--color-ink)_80%,transparent)] md:p-6">
+                    <span className="flex items-baseline gap-2.5">
+                      <span className="font-display text-sm font-semibold tabular-nums text-signal">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="font-display text-base font-semibold tracking-[-0.01em] text-paper md:text-xl">{item.title}</span>
+                    </span>
+                    <span className="mt-1.5 hidden max-w-sm text-sm leading-snug text-paper/90 md:block">{item.text}</span>
                   </figcaption>
                 </figure>
               );

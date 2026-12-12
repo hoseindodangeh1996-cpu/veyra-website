@@ -30,7 +30,7 @@ export default async function AboutPage({ params }: Props) {
         <div className="container-x">
           <Breadcrumbs items={[{ name: d.nav.home, href: href() }, { name: d.nav.about }]} />
           <p className="eyebrow mb-6">{a.eyebrow}</p>
-          <h1 className="page-in font-display text-mega font-bold leading-[0.9] tracking-[-0.055em]">{a.title}</h1>
+          <h1 className="page-in font-display text-mega font-extrabold leading-[0.92] tracking-[-0.04em]">{a.title}</h1>
           <p className="mt-12 max-w-3xl text-xl leading-relaxed text-paper/75 md:text-2xl">{a.lead}</p>
         </div>
       </section>

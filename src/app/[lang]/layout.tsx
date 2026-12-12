@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Inter, Noto_Sans_Armenian, Unbounded, Vazirmatn } from "next/font/google";
+import { Inter, Inter_Tight, Noto_Sans_Armenian, Vazirmatn } from "next/font/google";
 import "../globals.css";
 import { isLocale, localeMeta, locales, publishedLocales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -11,7 +11,8 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { MotionRoot } from "@/components/motion/motion-root";
 
-const unbounded = Unbounded({ subsets: ["latin", "cyrillic"], weight: ["400", "500", "700"], variable: "--font-unbounded", display: "swap" });
+// Headline font: Inter Tight — compact neo-grotesque (Latin + Cyrillic). Armenian/Persian fall back to Noto Sans Armenian / Vazirmatn.
+const display = Inter_Tight({ subsets: ["latin", "cyrillic"], weight: ["500", "600", "700", "800"], variable: "--font-display-face", display: "swap" });
 const inter = Inter({ subsets: ["latin", "cyrillic"], variable: "--font-inter", display: "swap" });
 const armenian = Noto_Sans_Armenian({ subsets: ["armenian"], weight: ["400", "500", "700"], variable: "--font-armenian", display: "swap", preload: false });
 const persian = Vazirmatn({ subsets: ["arabic"], weight: ["400", "500", "700"], variable: "--font-persian", display: "swap", preload: false });
@@ -47,7 +48,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
     <html
       lang={meta.htmlLang}
       dir={meta.dir}
-      className={`${unbounded.variable} ${inter.variable} ${armenian.variable} ${persian.variable}`}
+      className={`${display.variable} ${inter.variable} ${armenian.variable} ${persian.variable}`}
       suppressHydrationWarning
     >
       <head>

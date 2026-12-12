@@ -32,7 +32,7 @@ export default async function ContactPage({ params }: Props) {
         <div className="container-x">
           <Breadcrumbs items={[{ name: d.nav.home, href: href() }, { name: d.nav.contact }]} />
           <p className="eyebrow mb-6">{c.eyebrow}</p>
-          <h1 className="page-in font-display text-mega font-bold leading-[0.9] tracking-[-0.055em]">{c.title}</h1>
+          <h1 className="page-in font-display text-mega font-extrabold leading-[0.92] tracking-[-0.04em]">{c.title}</h1>
           <p className="mt-10 max-w-2xl text-xl text-paper/70">{c.intro}</p>
 
           <div className="mt-20 grid gap-16 lg:grid-cols-12">

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Camera, Cog, Code2, ImageIcon, PenTool, Search, ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
+import { Mark } from "@/components/ui/logo";
 
 /* ---------- Media placeholder: clearly labelled slot for future photography ---------- */
 export function MediaPlaceholder({
@@ -116,15 +117,16 @@ export function ServiceIcon({ name, className = "size-5" }: { name: keyof typeof
 /* ---------- CTA band ---------- */
 export function CtaBand({ eyebrow, title, text, href, cta }: { eyebrow?: string; title: string; text: string; href: string; cta: string }) {
   return (
-    <section data-nav="contact" className="relative overflow-hidden bg-signal text-ink">
-      <div className="container-x grid gap-10 py-24 md:grid-cols-12 md:items-end md:py-32">
+    <section data-nav="contact" className="relative overflow-hidden bg-forest text-ivory">
+      <Mark className="pointer-events-none absolute -end-24 -bottom-24 size-[28rem] opacity-[0.07] md:size-[36rem]" />
+      <div className="container-x relative grid gap-10 py-24 md:grid-cols-12 md:items-end md:py-32">
         <div className="md:col-span-8">
-          {eyebrow && <p className="mb-6 text-xs font-medium uppercase tracking-[0.18em] text-ink/60">{eyebrow}</p>}
+          {eyebrow && <p className="mb-6 text-xs font-medium uppercase tracking-[0.18em] text-gold">{eyebrow}</p>}
           <h2 data-reveal className="font-display text-[length:var(--text-display)] font-medium leading-[0.98] tracking-[-0.035em] text-balance">{title}</h2>
         </div>
         <div className="md:col-span-4">
-          <p data-reveal className="mb-8 text-lg text-ink/75">{text}</p>
-          <Link href={href} className="group inline-flex items-center gap-3 bg-ink px-6 py-4 text-sm font-medium text-paper transition-colors hover:bg-paper hover:text-ink">
+          <p data-reveal className="mb-8 text-lg text-ivory/75">{text}</p>
+          <Link href={href} className="group inline-flex items-center gap-3 bg-gold px-6 py-4 text-sm font-medium text-charcoal transition-colors hover:bg-ivory">
             {cta}
             <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:-scale-x-100" aria-hidden />
           </Link>

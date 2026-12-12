@@ -5,8 +5,8 @@ import type { L } from "@/i18n/config";
  * SAMPLE PHOTOGRAPHY — temporary, clearly labelled on the site as "sample photo".
  *
  * These are free-licence stock images (CC0 or CC BY-SA 4.0), stored locally in
- * /public/studio/samples/, that illustrate the kind of equipment VEYRA works with.
- * They are NOT photos of VEYRA's own studio. Replace each `src` with your own
+ * /public/studio/samples/, that illustrate the kind of equipment PIXORA works with.
+ * They are NOT photos of PIXORA's own studio. Replace each `src` with your own
  * photo in /public/studio/ and set `sample: false`.
  * CC BY-SA images require the credit shown on the Studio page — keep it while used.
  */

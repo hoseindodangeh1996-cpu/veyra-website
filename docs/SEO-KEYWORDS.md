@@ -1,4 +1,4 @@
-# VEYRA — Keyword map (starting hypotheses)
+# PIXORA — Keyword map (starting hypotheses)
 
 These are **unvalidated starting hypotheses**, written natively per language (not
 translated word-for-word). Before launch, validate volumes and intent with

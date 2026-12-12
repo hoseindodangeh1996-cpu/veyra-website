@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Logo } from "@/components/ui/logo";
+import { Logo, Wordmark } from "@/components/ui/logo";
 import { serviceSlugs } from "@/content/services";
 import { contact } from "@/content/site";
 import { t } from "@/i18n/config";
@@ -75,11 +75,13 @@ export function Footer({ lang, dict }: { lang: Locale; dict: Dictionary }) {
       </div>
 
       <div aria-hidden className="pointer-events-none select-none overflow-hidden" dir="ltr">
-        <div className="font-display translate-y-[18%] text-center text-[22vw] font-bold leading-none tracking-[-0.04em] text-line/[0.04]">VEYRA</div>
+        <div className="flex translate-y-[14%] justify-center px-[var(--gutter)] text-line/[0.05] [--color-logo-ring:color-mix(in_oklab,var(--color-line)_5%,transparent)]">
+          <Wordmark className="h-auto w-full max-w-[96rem]" title="" />
+        </div>
       </div>
 
       <div className="container-x flex flex-col gap-2 border-t border-line/10 py-6 text-xs text-paper/45 md:flex-row md:justify-between">
-        <p>© 2026 VEYRA. {dict.footer.rights}</p>
+        <p>© 2026 PIXORA. {dict.footer.rights}</p>
         <p>{dict.footer.placeholderNote}</p>
       </div>
     </footer>

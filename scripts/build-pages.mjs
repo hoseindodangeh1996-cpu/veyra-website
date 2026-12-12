@@ -64,11 +64,11 @@ try {
 const locales = ["en", "hy", "ru", "fa"];
 writeFileSync(
   join(root, "out", "index.html"),
-  `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>VEYRA — We Build Brands.</title>
+  `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>PIXORA — We Build Brands.</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <link rel="canonical" href="./en/"><meta http-equiv="refresh" content="0; url=./en/">
 <script>(function(){var l=${JSON.stringify(locales)};var p=(navigator.languages||[navigator.language||"en"]).map(function(x){return String(x).toLowerCase().split("-")[0]});for(var i=0;i<p.length;i++){if(l.indexOf(p[i])>-1){location.replace("./"+p[i]+"/");return}}location.replace("./en/")})();</script>
-</head><body style="background:#0b0b0c;color:#f1ede6;font-family:sans-serif"><a href="./en/">VEYRA</a></body></html>`,
+</head><body style="background:#0b0b0c;color:#f1ede6;font-family:sans-serif"><a href="./en/">PIXORA</a></body></html>`,
 );
 // GitHub Pages runs Jekyll by default, which hides the "_next" folder.
 writeFileSync(join(root, "out", ".nojekyll"), "");

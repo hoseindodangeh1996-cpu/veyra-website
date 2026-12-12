@@ -13,13 +13,13 @@ export type ContactField = { value: string; href: string | null; placeholder: bo
 
 export const contact = {
   // e.g. { value: "hello@yourdomain.am", href: "mailto:hello@yourdomain.am", placeholder: false }
-  email: { value: "hello@veyra.am", href: null, placeholder: true } as ContactField,
+  email: { value: "hello@pixora.am", href: null, placeholder: true } as ContactField,
   // e.g. { value: "+374 99 123 456", href: "tel:+37499123456", placeholder: false }
   phone: { value: "+374 •• ••• •••", href: null, placeholder: true } as ContactField,
   // e.g. href: "https://wa.me/37499123456"
   whatsapp: { value: "+374 •• ••• •••", href: null, placeholder: true } as ContactField,
-  // e.g. { value: "@veyra_studio", href: "https://t.me/veyra_studio", placeholder: false }
-  telegram: { value: "@veyra", href: null, placeholder: true } as ContactField,
+  // e.g. { value: "@pixora_studio", href: "https://t.me/pixora_studio", placeholder: false }
+  telegram: { value: "@pixora", href: null, placeholder: true } as ContactField,
 
   address: {
     street: {
@@ -61,16 +61,16 @@ export type SocialKey = "instagram" | "facebook" | "linkedin" | "youtube" | "tik
 
 /** Social profiles. Empty href = shown as "to be added" and excluded from schema sameAs. */
 export const social: { key: SocialKey; label: string; handle: string; href: string }[] = [
-  { key: "instagram", label: "Instagram", handle: "@veyra", href: "" },
-  { key: "facebook", label: "Facebook", handle: "VEYRA", href: "" },
-  { key: "linkedin", label: "LinkedIn", handle: "VEYRA", href: "" },
-  { key: "youtube", label: "YouTube", handle: "@veyra", href: "" },
-  { key: "tiktok", label: "TikTok", handle: "@veyra", href: "" },
-  { key: "behance", label: "Behance", handle: "veyra", href: "" },
+  { key: "instagram", label: "Instagram", handle: "@pixora", href: "" },
+  { key: "facebook", label: "Facebook", handle: "PIXORA", href: "" },
+  { key: "linkedin", label: "LinkedIn", handle: "PIXORA", href: "" },
+  { key: "youtube", label: "YouTube", handle: "@pixora", href: "" },
+  { key: "tiktok", label: "TikTok", handle: "@pixora", href: "" },
+  { key: "behance", label: "Behance", handle: "pixora", href: "" },
 ];
 
 export const site = {
-  name: "VEYRA",
+  name: "PIXORA",
   /** Production URL incl. base path. Set NEXT_PUBLIC_SITE_URL in .env.local / hosting. */
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
 

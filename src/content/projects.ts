@@ -7,7 +7,7 @@ import { asset } from "@/lib/asset";
  *
  * kind:
  *   "client"  — work delivered for a real business
- *   "product" — VEYRA's own tools and apps (built in-house, many on GitHub)
+ *   "product" — PIXORA's own tools and apps (built in-house, many on GitHub)
  *   "concept" — demonstration project, not a real client
  * `results` must stay null unless the figures are verified and approved.
  * Projects with no images show a labelled placeholder ("screenshot needed").

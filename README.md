@@ -1,6 +1,6 @@
-# VEYRA — We Build Brands.
+# PIXORA — We Build Brands.
 
-Multilingual website for VEYRA, a creative, digital and technology agency in Armenia.
+Multilingual website for PIXORA, a creative, digital and technology agency in Armenia.
 Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · GSAP / ScrollTrigger · Lucide.
 
 ## Run locally
@@ -79,6 +79,6 @@ docs/SEO-KEYWORDS.md     per-language keyword hypotheses
 - **GA4 not installed**; Search Console verification only via env tag. Nothing is indexed or tracked yet.
 - **LocalBusiness schema / Google Business Profile** waits for a real address.
 - Armenian, Russian and Persian copy are **drafts** — need native-speaker review. Persian is published (RTL).
-- Hero teaser and studio images are **sample stock photos**, not VEYRA's studio.
+- Hero teaser and studio images are **sample stock photos**, not PIXORA's studio.
 - Lottie / Rive / Three.js were not used — no animation assets exist yet and SVG/CSS/GSAP covered the needs.
 - URL slugs are English in all locales (localized slugs can be added later).

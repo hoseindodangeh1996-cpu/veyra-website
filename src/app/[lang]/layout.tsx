@@ -28,12 +28,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0b0c",
+  themeColor: "#171b1b",
   colorScheme: "dark light",
 };
 
 /** Runs before paint: applies the saved theme (default dark) and enables reveal animations only when motion is allowed. */
-const motionBootstrap = `(function(){try{var d=document.documentElement;var th=localStorage.getItem('veyra-theme');d.dataset.theme=th==='light'?'light':'dark';if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('reduce-motion')}else{d.classList.add('motion-ok')}}catch(e){}})();`;
+const motionBootstrap = `(function(){try{var d=document.documentElement;var th=localStorage.getItem('pixora-theme');d.dataset.theme=th==='light'?'light':'dark';if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('reduce-motion')}else{d.classList.add('motion-ok')}}catch(e){}})();`;
 
 export default async function LocaleLayout({ children, params }: { children: React.ReactNode; params: Promise<{ lang: string }> }) {
   const { lang } = await params;

@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!isLocale(lang) || !p) return {};
   const d = await getDictionary(lang);
   const prefix = p.kind === "concept" ? `${d.common.concept}: ` : "";
-  return buildMetadata({ locale: lang, path: `/work/${slug}`, title: `${prefix}${t(p.title, lang)} | VEYRA`, description: t(p.summary, lang) });
+  return buildMetadata({ locale: lang, path: `/work/${slug}`, title: `${prefix}${t(p.title, lang)} | PIXORA`, description: t(p.summary, lang) });
 }
 
 export default async function ProjectPage({ params }: Props) {

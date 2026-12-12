@@ -9,7 +9,7 @@ export default function NotFound() {
       <h1 className="font-display text-[length:var(--text-display)] font-bold tracking-[-0.04em]">Page not found.</h1>
       <p className="mt-4 text-paper/60">Էջը չի գտնվել · Страница не найдена</p>
       <Link href="/" className="mt-10 inline-flex w-fit bg-signal px-6 py-4 text-sm font-medium text-ink hover:bg-paper">
-        VEYRA — Home
+        PIXORA — Home
       </Link>
     </section>
   );

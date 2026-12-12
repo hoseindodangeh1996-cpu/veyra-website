@@ -230,7 +230,7 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
 
-      {/* 7 — WHY VEYRA */}
+      {/* 7 — WHY PIXORA */}
       <section data-nav="about" className="bg-ink-2 py-28 md:py-36">
         <div className="container-x">
           <SectionHeading eyebrow={d.home.whyEyebrow} title={d.home.whyTitle} />

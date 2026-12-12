@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 
 /**
- * "Brand construction" visual: a construction grid on which the VEYRA V-mark
+ * "Brand construction" visual: a construction grid on which the PIXORA V-mark
  * draws itself, with the five disciplines orbiting it. Layers drift with the
  * pointer (GSAP quickTo). Pure SVG — no image assets required.
  */

@@ -54,7 +54,7 @@ export function ResponderCard({ lang, d }: Props) {
             {t(r.name, lang)}
             {r.placeholder && <PendingTag label={d.contact.toBeAdded} />}
           </p>
-          <p className="text-sm text-paper/60">{t(r.role, lang)} · VEYRA</p>
+          <p className="text-sm text-paper/60">{t(r.role, lang)} · PIXORA</p>
         </div>
       </div>
       <p className="mt-5 flex items-center gap-2 border-t border-line/10 pt-4 text-sm text-paper/75">

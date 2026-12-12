@@ -1,35 +1,35 @@
 const en = {
   meta: {
-    siteName: "VEYRA",
+    siteName: "PIXORA",
     home: {
-      title: "VEYRA — Creative, Digital & Technology Agency in Armenia",
+      title: "PIXORA — Creative, Digital & Technology Agency in Armenia",
       description:
-        "VEYRA builds brands in Armenia and beyond: brand identity, photo and video production, websites, custom software, SEO and business automation.",
+        "PIXORA builds brands in Armenia and beyond: brand identity, photo and video production, websites, custom software, SEO and business automation.",
     },
     services: {
-      title: "Services — Branding, Content, Web, SEO & Automation | VEYRA",
+      title: "Services — Branding, Content, Web, SEO & Automation | PIXORA",
       description:
         "Five connected disciplines to build and grow your brand: branding & design, content production, web & software development, SEO & digital marketing, business automation.",
     },
     studio: {
-      title: "Studio & Equipment — Photo and Video Production in Yerevan | VEYRA",
+      title: "Studio & Equipment — Photo and Video Production in Yerevan | PIXORA",
       description:
-        "VEYRA's in-house production studio: cameras, lighting, audio and editing workstations, plus AI-assisted creative tools for product and commercial content.",
+        "PIXORA's in-house production studio: cameras, lighting, audio and editing workstations, plus AI-assisted creative tools for product and commercial content.",
     },
     work: {
-      title: "Our Work — Portfolio & Concept Projects | VEYRA",
+      title: "Our Work — Portfolio & Concept Projects | PIXORA",
       description:
-        "Selected branding, content, web and automation work by VEYRA. Demonstration projects are clearly marked as concepts.",
+        "Selected branding, content, web and automation work by PIXORA. Demonstration projects are clearly marked as concepts.",
     },
     about: {
-      title: "About VEYRA — A Multidisciplinary Brand-Building Agency",
+      title: "About PIXORA — A Multidisciplinary Brand-Building Agency",
       description:
-        "VEYRA combines branding, content production, technology, marketing and automation to help businesses in Armenia build a stronger market presence.",
+        "PIXORA combines branding, content production, technology, marketing and automation to help businesses in Armenia build a stronger market presence.",
     },
     contact: {
-      title: "Contact VEYRA — Start a Project",
+      title: "Contact PIXORA — Start a Project",
       description:
-        "Tell us about your business and project. VEYRA works in English, Armenian and Russian with clients in Armenia and internationally.",
+        "Tell us about your business and project. PIXORA works in English, Armenian and Russian with clients in Armenia and internationally.",
     },
   },
 
@@ -94,7 +94,7 @@ const en = {
     eyebrow: "Inside the studio",
     title: "Everything to build a brand — under one roof.",
     intro: "Camera, tripod, light, microphone, editing and design. We plan, shoot, edit and design in-house, so your brand looks the same everywhere.",
-    note: "Sample photos — VEYRA's own studio photography is being added.",
+    note: "Sample photos — PIXORA's own studio photography is being added.",
     items: {
       camera: { title: "Cameras & lenses", text: "Product, commercial and portrait photography and video." },
       tripod: { title: "Tripods & support", text: "Stable, repeatable framing for catalog shoots." },
@@ -147,7 +147,7 @@ const en = {
     workText:
       "A client website, the products and automation tools we built in-house, and clearly marked concepts.",
 
-    whyEyebrow: "Why VEYRA",
+    whyEyebrow: "Why PIXORA",
     whyTitle: "One team for the whole brand.",
     why: [
       { title: "Connected disciplines", text: "Identity, content, web and marketing are designed together — not handed between agencies." },
@@ -201,7 +201,7 @@ const en = {
         { title: "Positioning", text: "A clear story that separates you from competitors." },
       ],
       idealFor: ["New businesses and startups", "Restaurants, cafes and hospitality", "Retail and product brands", "Companies preparing a rebrand"],
-      metaTitle: "Branding & Logo Design Agency in Yerevan, Armenia | VEYRA",
+      metaTitle: "Branding & Logo Design Agency in Yerevan, Armenia | PIXORA",
       metaDescription:
         "Brand strategy, logo design, brand identity, packaging and guidelines for businesses in Armenia. Build a brand customers recognize and trust.",
     },
@@ -222,9 +222,9 @@ const en = {
         { title: "Reach", text: "Localized versions for Armenian, Russian and English audiences." },
       ],
       idealFor: ["Product and e-commerce brands", "Restaurants and hospitality", "Real estate and tourism", "Brands active on social media"],
-      metaTitle: "Product Photography & Video Production in Yerevan | VEYRA",
+      metaTitle: "Product Photography & Video Production in Yerevan | PIXORA",
       metaDescription:
-        "Product and commercial photography, promotional and corporate video, reels and multilingual video localization from VEYRA's studio in Armenia.",
+        "Product and commercial photography, promotional and corporate video, reels and multilingual video localization from PIXORA's studio in Armenia.",
     },
     "web-software-development": {
       name: "Web & Software Development",
@@ -242,7 +242,7 @@ const en = {
         { title: "Yours to own", text: "Clean, documented code and data that stays with your business." },
       ],
       idealFor: ["Companies needing a new website", "Online stores", "Businesses with manual, spreadsheet-based processes", "Startups building an MVP"],
-      metaTitle: "Website & Custom Software Development in Armenia | VEYRA",
+      metaTitle: "Website & Custom Software Development in Armenia | PIXORA",
       metaDescription:
         "Corporate websites, e-commerce, web applications, dashboards and inventory management systems built in Armenia for your actual business needs.",
     },
@@ -264,7 +264,7 @@ const en = {
       ],
       idealFor: ["Local service businesses", "Restaurants, hotels and tourism", "E-commerce and retail", "Companies entering new markets"],
       note: "We never guarantee specific Google rankings or sell artificial traffic. Results depend on competition, content and time — we set realistic goals and report honestly.",
-      metaTitle: "SEO & Digital Marketing Agency in Armenia — Multilingual SEO | VEYRA",
+      metaTitle: "SEO & Digital Marketing Agency in Armenia — Multilingual SEO | PIXORA",
       metaDescription:
         "Technical, local and multilingual SEO, Google Business Profile optimization, social media and digital advertising for businesses in Armenia.",
     },
@@ -284,7 +284,7 @@ const en = {
         { title: "Better decisions", text: "Live dashboards and reports that show what is really happening." },
       ],
       idealFor: ["Retail and inventory-heavy businesses", "Restaurants and multi-location operations", "Teams living in spreadsheets", "Growing SMEs"],
-      metaTitle: "Business Automation & Custom Internal Tools in Armenia | VEYRA",
+      metaTitle: "Business Automation & Custom Internal Tools in Armenia | PIXORA",
       metaDescription:
         "Inventory automation, financial dashboards, reporting and workflow automation for small and medium businesses in Armenia.",
     },
@@ -307,7 +307,7 @@ const en = {
       editing: "Editing & Production",
       ai: "AI Creative Tools",
     },
-    card: { usage: "Used for", specs: "Specifications", pendingDetails: "Details to be added by the VEYRA team" },
+    card: { usage: "Used for", specs: "Specifications", pendingDetails: "Details to be added by the PIXORA team" },
     workflowEyebrow: "Production workflow",
     workflowTitle: "From concept to delivery.",
     workflow: [
@@ -340,14 +340,14 @@ const en = {
   },
 
   about: {
-    eyebrow: "About VEYRA",
+    eyebrow: "About PIXORA",
     title: "We build brands.",
     lead:
-      "VEYRA is a creative, digital and technology agency based in Armenia. We help businesses build, develop and grow their brands through creative production, digital technology, strategic marketing and intelligent automation.",
+      "PIXORA is a creative, digital and technology agency based in Armenia. We help businesses build, develop and grow their brands through creative production, digital technology, strategic marketing and intelligent automation.",
     storyTitle: "Not just logos. Not just websites.",
     story: [
       "Most businesses work with several providers: a designer for the logo, a photographer for products, a developer for the website and an agency for marketing. The result is often a brand that looks and sounds different everywhere.",
-      "VEYRA brings these disciplines together. One team understands your business, defines the brand, creates the content, builds the technology and helps it grow.",
+      "PIXORA brings these disciplines together. One team understands your business, defines the brand, creates the content, builds the technology and helps it grow.",
     ],
     valuesTitle: "What we stand for",
     values: [

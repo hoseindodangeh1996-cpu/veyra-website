@@ -1,20 +1,34 @@
 @import "tailwindcss";
 
 /* ============================================================
-   VEYRA design tokens
-   Ink (dark) + Paper (warm off-white) + one signal accent.
+   PIXORA design tokens (brand palette)
+   Charcoal #171B1B · Champagne Gold #C9A46A · Warm Ivory #E8E2D8
+   Deep Forest #0F3D29 (the logo green, darker/more saturated than Sage)
+   Sage #82938B (muted text) · White
+   "ink" = page background, "paper" = text; both swap in light mode.
    ============================================================ */
 @theme {
-  --color-ink: #0b0b0c;
-  --color-ink-2: #141416;
-  --color-ink-3: #1d1d20;
-  --color-paper: #f1ede6;
-  --color-paper-2: #e5dfd4;
-  --color-stone: #8d877e;
-  --color-signal: #ff5a1f;
-  --color-signal-soft: #ff8a5c;
-  /* hairlines / faint fills: white on dark, ink on light */
+  --color-ink: #171b1b;
+  --color-ink-2: #1d2222;
+  --color-ink-3: #262c2b;
+  --color-paper: #e8e2d8;
+  --color-paper-2: #d8d0c3;
+  --color-stone: #82938b;
+  /* accent: Champagne Gold */
+  --color-signal: #c9a46a;
+  --color-signal-soft: #dcbe8e;
+  /* hairlines / faint fills: white on dark, charcoal on light */
   --color-line: #ffffff;
+
+  /* fixed brand colours (never swap with the theme) */
+  --color-forest: #0f3d29;
+  --color-forest-2: #14513a;
+  --color-gold: #c9a46a;
+  --color-ivory: #e8e2d8;
+  --color-charcoal: #171b1b;
+  --color-sage: #82938b;
+  /* the O ring of the wordmark: brighter forest on dark so it stays visible */
+  --color-logo-ring: #2f7d55;
 
   --font-display: var(--font-display-face), var(--font-armenian), var(--font-persian), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), var(--font-armenian), var(--font-persian), ui-sans-serif, system-ui, sans-serif;
@@ -35,13 +49,17 @@
 /* ---------- Light theme: swap the ink / paper scale ---------- */
 html[data-theme="light"] {
   color-scheme: light;
-  --color-ink: #f5f2ec;
-  --color-ink-2: #ece7de;
-  --color-ink-3: #e2dbcf;
-  --color-paper: #121214;
-  --color-paper-2: #2b2a2e;
-  --color-stone: #6d675f;
-  --color-line: #0b0b0c;
+  --color-ink: #faf8f4;
+  --color-ink-2: #f1ece3;
+  --color-ink-3: #e8e2d8;
+  --color-paper: #171b1b;
+  --color-paper-2: #2c3231;
+  --color-stone: #56665e;
+  /* darker gold so accent text stays readable on ivory */
+  --color-signal: #8e6b30;
+  --color-signal-soft: #a8823f;
+  --color-line: #171b1b;
+  --color-logo-ring: #0f3d29;
 }
 
 html {

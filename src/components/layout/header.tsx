@@ -31,7 +31,7 @@ function ThemeToggle({ labels }: { labels: { light: string; dark: string } }) {
       type="button"
       onClick={() => {
         document.documentElement.dataset.theme = next;
-        try { localStorage.setItem("veyra-theme", next); } catch {}
+        try { localStorage.setItem("pixora-theme", next); } catch {}
       }}
       aria-label={theme === "dark" ? labels.light : labels.dark}
       title={theme === "dark" ? labels.light : labels.dark}
@@ -151,7 +151,7 @@ export function Header({
       }`}
     >
       <div className="container-x flex h-[var(--header-h)] items-center justify-between gap-6">
-        <Link href={href()} aria-label="VEYRA — home" className="relative z-10 text-paper">
+        <Link href={href()} aria-label="PIXORA — home" className="relative z-10 text-paper">
           <Logo />
         </Link>
 

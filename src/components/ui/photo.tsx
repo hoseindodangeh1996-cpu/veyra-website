@@ -27,7 +27,7 @@ export function Photo({
     <div className={`${/\b(absolute|fixed)\b/.test(className) ? "" : "relative "}overflow-hidden bg-ink-3 ${className}`}>
       <Image src={p.src} alt={t(p.alt, lang)} fill sizes={sizes} priority={priority} className={`object-cover ${imgClassName}`} />
       {p.sample && showTag && (
-        <span className="absolute end-3 top-3 bg-ink/70 px-2 py-1 text-[0.6rem] uppercase tracking-[0.14em] text-paper/80 backdrop-blur">
+        <span className="absolute end-3 top-3 bg-ink px-2 py-1 text-[0.6rem] uppercase tracking-[0.14em] text-paper/80">
           {sampleLabel}
         </span>
       )}

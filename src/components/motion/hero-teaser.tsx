@@ -65,7 +65,7 @@ export function HeroTeaser({
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink to-transparent" />
 
       {/* Now-in-the-studio card */}
-      <div className="absolute bottom-24 end-[var(--gutter)] z-10 hidden w-[22rem] border border-line/15 bg-ink/60 p-5 backdrop-blur-md md:block">
+      <div className="absolute bottom-24 end-[var(--gutter)] z-10 hidden w-[22rem] border border-line/15 bg-ink/85 p-5 md:block">
         <div className="flex items-center justify-between text-[0.65rem] uppercase tracking-[0.18em] text-paper/60">
           <span className="flex items-center gap-2">
             <span className="size-1.5 animate-pulse rounded-full bg-signal motion-reduce:animate-none" /> {labels.label}

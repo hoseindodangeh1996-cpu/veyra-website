@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ChevronDown, Globe, Menu, X, ArrowUpRight, Moon, Sun } from "lucide-react";
-import { Logo } from "@/components/ui/logo";
+import { Wordmark } from "@/components/ui/logo";
 import type { Locale } from "@/i18n/config";
 
 type NavLabels = {
@@ -147,12 +147,12 @@ export function Header({
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-[background,border-color,backdrop-filter] duration-500 ${
-        scrolled || open ? "border-b border-line/10 bg-ink/80 backdrop-blur-xl" : "border-b border-transparent"
+        scrolled || open ? "border-b border-line/10 bg-ink" : "border-b border-transparent"
       }`}
     >
       <div className="container-x flex h-[var(--header-h)] items-center justify-between gap-6">
         <Link href={href()} aria-label="PIXORA — home" className="relative z-10 text-paper">
-          <Logo />
+          <Wordmark className="h-[1.35rem] w-auto" />
         </Link>
 
         {/* Desktop navigation */}
@@ -167,7 +167,7 @@ export function Header({
               <ChevronDown className="size-3.5 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" aria-hidden />
             </Link>
             <div className="invisible absolute start-0 top-full w-80 translate-y-2 pt-3 opacity-0 transition-all duration-300 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
-              <ul className="border border-line/10 bg-ink-2/95 p-2 backdrop-blur-xl">
+              <ul className="border border-line/10 bg-ink-2 p-2">
                 {services.map((s, i) => (
                   <li key={s.slug}>
                     <Link
@@ -216,7 +216,7 @@ export function Header({
               {current?.short}
             </button>
             {langOpen && (
-              <ul role="listbox" aria-label={nav.language} className="absolute end-0 top-full mt-2 w-44 border border-line/10 bg-ink-2/95 p-1.5 backdrop-blur-xl">
+              <ul role="listbox" aria-label={nav.language} className="absolute end-0 top-full mt-2 w-44 border border-line/10 bg-ink-2 p-1.5">
                 {languages.map((l) => (
                   <li key={l.code} role="option" aria-selected={l.code === lang}>
                     <Link

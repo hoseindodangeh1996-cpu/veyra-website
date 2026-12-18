@@ -81,13 +81,13 @@ export default async function HomePage({ params }: Props) {
           <p className="page-in mt-10 max-w-xl text-lg leading-relaxed text-paper/80 [animation-delay:.6s] md:text-xl">{d.hero.sub}</p>
           <div className="page-in mt-10 flex flex-wrap gap-3 [animation-delay:.8s]">
             <ButtonLink href={href("/services")}>{d.hero.ctaPrimary}</ButtonLink>
-            <ButtonLink href={href("/contact")} variant="ghost" className="backdrop-blur">{d.hero.ctaSecondary}</ButtonLink>
+            <ButtonLink href={href("/contact")} variant="ghost">{d.hero.ctaSecondary}</ButtonLink>
           </div>
         </div>
         <div className="container-x relative z-10 flex items-end justify-between gap-6 border-t border-line/10 py-6 text-xs uppercase tracking-[0.14em] text-paper/60">
           <span>{d.hero.location}</span>
           <a href="#studio" className="flex items-center gap-2 hover:text-paper">
-            {d.hero.scroll} <ArrowDown className="size-3.5 animate-bounce motion-reduce:animate-none" aria-hidden />
+            {d.hero.scroll} <ArrowDown className="size-3.5" aria-hidden />
           </a>
         </div>
       </section>
@@ -97,7 +97,7 @@ export default async function HomePage({ params }: Props) {
         <div className="marquee-track flex w-max gap-12 whitespace-nowrap font-display text-2xl font-medium tracking-[-0.02em] text-paper/80 md:text-3xl">
           {[...serviceNames, ...serviceNames, ...serviceNames, ...serviceNames].map((n, i) => (
             <span key={i} className="flex items-center gap-12">
-              {n} <span className="text-signal">✦</span>
+              {n} <span className="text-signal">/</span>
             </span>
           ))}
         </div>
@@ -164,7 +164,7 @@ export default async function HomePage({ params }: Props) {
                       <Image src={v.shot} alt={s.name} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-top transition-transform duration-[1.4s] ease-[var(--ease-out-expo)] group-hover:scale-105" />
                     )}
                     <div aria-hidden className="absolute inset-0 bg-ink/10 transition-colors duration-500 group-hover:bg-ink/0" />
-                    <span className="absolute start-4 top-4 flex items-center gap-2 bg-ink/70 px-3 py-1.5 text-xs text-paper backdrop-blur">
+                    <span className="absolute start-4 top-4 flex items-center gap-2 bg-ink px-3 py-1.5 text-xs text-paper">
                       <ServiceIcon name={c.icon} className="size-3.5 text-signal" /> {c.index}
                     </span>
                   </div>

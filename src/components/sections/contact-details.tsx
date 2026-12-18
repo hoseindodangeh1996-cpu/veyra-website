@@ -119,7 +119,7 @@ export function LocationCard({ lang, d }: Props) {
           <span className="absolute -bottom-2 start-1/2 size-6 -translate-x-1/2 animate-ping rounded-full bg-signal/50 motion-reduce:animate-none rtl:translate-x-1/2" />
           <MapPin className="relative size-10 fill-signal text-ink drop-shadow-lg" strokeWidth={1.5} />
         </span>
-        <span className="absolute bottom-3 end-3 flex items-center gap-1 bg-ink/80 px-2.5 py-1.5 text-xs text-paper backdrop-blur transition-colors group-hover:bg-signal group-hover:text-ink">
+        <span className="absolute bottom-3 end-3 flex items-center gap-1 bg-ink px-2.5 py-1.5 text-xs text-paper transition-colors group-hover:bg-signal group-hover:text-ink">
           {d.contact.openMap} <ArrowUpRight className="size-3.5 rtl:-scale-x-100" aria-hidden />
         </span>
       </a>

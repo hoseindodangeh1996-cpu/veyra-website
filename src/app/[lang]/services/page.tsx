@@ -47,7 +47,7 @@ export default async function ServicesPage({ params }: Props) {
                       <ServiceIcon name={c.icon} />
                       <span className="font-display text-sm">{c.index}</span>
                     </span>
-                    <ArrowUpRight className="size-5 text-paper/40 transition-all duration-500 group-hover:rotate-45 group-hover:text-signal rtl:-scale-x-100" aria-hidden />
+                    <ArrowUpRight className="size-5 text-paper/40 transition-[transform,color] duration-500 group-hover:rotate-45 group-hover:text-signal rtl:-scale-x-100" aria-hidden />
                   </div>
                   <h2 className="mt-12 font-display text-3xl font-medium tracking-[-0.025em] md:text-4xl">{s.name}</h2>
                   <p className="mt-3 max-w-lg text-paper/60">{s.short}</p>

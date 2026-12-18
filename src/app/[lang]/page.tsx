@@ -127,7 +127,6 @@ export default async function HomePage({ params }: Props) {
                   <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/35 to-transparent" />
                   <figcaption className="absolute inset-x-0 bottom-0 p-4 [text-shadow:0_1px_14px_color-mix(in_oklab,var(--color-ink)_80%,transparent)] md:p-6">
                     <span className="flex items-baseline gap-2.5">
-                      <span className="font-display text-sm font-semibold tabular-nums text-signal">{String(i + 1).padStart(2, "0")}</span>
                       <span className="font-display text-base font-semibold tracking-[-0.01em] text-paper md:text-xl">{item.title}</span>
                     </span>
                     <span className="mt-1.5 hidden max-w-sm text-sm leading-snug text-paper/90 md:block">{item.text}</span>

@@ -171,7 +171,7 @@ export default async function ServicePage({ params }: Props) {
                   <span className="block font-display text-2xl font-medium">{d.services[r].name}</span>
                   <span className="mt-1 block text-paper/55">{d.services[r].short}</span>
                 </span>
-                <ArrowUpRight className="size-5 shrink-0 text-paper/40 transition-[transform,color] group-hover:rotate-45 group-hover:text-signal rtl:-scale-x-100" aria-hidden />
+                <ArrowUpRight className="size-5 shrink-0 text-paper/40 transition-all group-hover:rotate-45 group-hover:text-signal rtl:-scale-x-100" aria-hidden />
               </Link>
             ))}
           </div>

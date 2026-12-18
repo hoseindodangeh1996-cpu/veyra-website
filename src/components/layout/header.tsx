@@ -166,7 +166,7 @@ export function Header({
               {nav.services}
               <ChevronDown className="size-3.5 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" aria-hidden />
             </Link>
-            <div className="invisible absolute start-0 top-full w-80 translate-y-2 pt-3 opacity-0 transition-[opacity,transform,visibility] duration-300 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+            <div className="invisible absolute start-0 top-full w-80 translate-y-2 pt-3 opacity-0 transition-all duration-300 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
               <ul className="border border-line/10 bg-ink-2 p-2">
                 {services.map((s, i) => (
                   <li key={s.slug}>

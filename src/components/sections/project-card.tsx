@@ -42,7 +42,7 @@ export function ProjectCard({ project, lang, d, offset = false }: { project: Pro
         <div className="relative transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:-translate-y-1.5">
           <BrowserShot src={cover?.src} alt={cover ? t(cover.alt, lang) : ""} tone={project.tone} label={d.common.screenshotSoon} />
           <span className="absolute start-4 top-12"><KindBadge kind={project.kind} d={d} /></span>
-          <span className="absolute bottom-4 end-4 grid size-12 translate-y-3 place-items-center bg-signal text-ink opacity-0 transition-[opacity,transform] duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+          <span className="absolute bottom-4 end-4 grid size-12 translate-y-3 place-items-center bg-signal text-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
             <ArrowUpRight className="size-5 rtl:-scale-x-100" aria-hidden />
           </span>
         </div>

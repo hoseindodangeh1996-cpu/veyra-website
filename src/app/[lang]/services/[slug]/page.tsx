@@ -9,7 +9,7 @@ import { breadcrumbSchema, buildMetadata, localePath, serviceSchema } from "@/li
 import { JsonLd } from "@/components/ui/json-ld";
 import Image from "next/image";
 import { asset } from "@/lib/asset";
-import { Breadcrumbs, ButtonLink, CtaBand, ServiceIcon } from "@/components/ui/primitives";
+import { Breadcrumbs, ButtonLink, CtaBand, ServiceIcon, Accent } from "@/components/ui/primitives";
 import { Photo } from "@/components/ui/photo";
 import type { PhotoKey } from "@/content/media";
 
@@ -71,7 +71,7 @@ export default async function ServicePage({ params }: Props) {
             <ServiceIcon name={c.icon} className="size-4 text-signal" /> {s.name}
           </p>
           <h1 className="page-in max-w-5xl font-display text-[length:var(--text-display)] font-medium leading-[0.98] tracking-[-0.04em] text-balance">
-            {s.headline}
+            <Accent text={s.headline} />
           </h1>
           <div className="mt-12 grid gap-10 md:grid-cols-12">
             <p className="page-in text-lg leading-relaxed text-paper/70 [animation-delay:.2s] md:col-span-6 md:text-xl">{s.intro}</p>

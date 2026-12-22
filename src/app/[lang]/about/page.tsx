@@ -4,7 +4,7 @@ import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { breadcrumbSchema, buildMetadata, localePath } from "@/lib/seo";
 import { JsonLd } from "@/components/ui/json-ld";
-import { Breadcrumbs, CtaBand, MediaPlaceholder } from "@/components/ui/primitives";
+import { Breadcrumbs, CtaBand, MediaPlaceholder, Accent } from "@/components/ui/primitives";
 import { Photo } from "@/components/ui/photo";
 
 type Props = { params: Promise<{ lang: string }> };
@@ -30,7 +30,7 @@ export default async function AboutPage({ params }: Props) {
         <div className="container-x">
           <Breadcrumbs items={[{ name: d.nav.home, href: href() }, { name: d.nav.about }]} />
           <p className="eyebrow mb-6">{a.eyebrow}</p>
-          <h1 className="page-in font-display text-mega font-extrabold leading-[0.92] tracking-[-0.04em]">{a.title}</h1>
+          <h1 className="page-in font-display text-mega font-semibold leading-[0.92] tracking-[-0.045em]"><Accent text={a.title} /></h1>
           <p className="mt-12 max-w-3xl text-xl leading-relaxed text-paper/75 md:text-2xl">{a.lead}</p>
         </div>
       </section>

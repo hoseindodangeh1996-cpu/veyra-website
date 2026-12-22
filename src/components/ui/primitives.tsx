@@ -51,7 +51,7 @@ export function ButtonLink({
   className?: string;
 }) {
   const styles = {
-    primary: "bg-signal text-ink hover:bg-paper",
+    primary: "bg-paper text-ink hover:bg-signal",
     light: "bg-paper text-ink hover:bg-signal",
     ghost: "border border-line/20 text-paper hover:border-paper hover:bg-paper hover:text-ink",
   }[variant];
@@ -66,25 +66,40 @@ export function ButtonLink({
   );
 }
 
+/* ---------- Editorial accent: last word of a headline in serif italic ---------- */
+export function Accent({ text }: { text: string }) {
+  const trimmed = text.trim();
+  const i = trimmed.lastIndexOf(" ");
+  if (i < 0) return <span className="accent">{trimmed}</span>;
+  return (
+    <>
+      {trimmed.slice(0, i)} <span className="accent">{trimmed.slice(i + 1)}</span>
+    </>
+  );
+}
+
 /* ---------- Section heading ---------- */
 export function SectionHeading({
   eyebrow,
   title,
   intro,
   as: As = "h2",
+  size = "md",
   className = "",
 }: {
   eyebrow?: string;
   title: string;
   intro?: string;
   as?: "h1" | "h2";
+  /** xl = editorial display size for the main sections */
+  size?: "md" | "xl";
   className?: string;
 }) {
   return (
     <div className={`max-w-4xl ${className}`}>
       {eyebrow && <p data-reveal className="eyebrow mb-6">{eyebrow}</p>}
-      <As data-reveal className="font-display text-[length:var(--text-title)] font-medium leading-[1.05] tracking-[-0.03em] text-balance">
-        {title}
+      <As data-reveal className={`font-display font-semibold tracking-[-0.035em] text-balance ${size === "xl" ? "text-[length:var(--text-display)] leading-[0.95]" : "text-[length:var(--text-title)] leading-[1.02]"}`}>
+        <Accent text={title} />
       </As>
       {intro && <p data-reveal className="mt-6 max-w-2xl text-lg leading-relaxed text-paper/65">{intro}</p>}
     </div>
@@ -122,7 +137,7 @@ export function CtaBand({ eyebrow, title, text, href, cta }: { eyebrow?: string;
       <div className="container-x relative grid gap-10 py-24 md:grid-cols-12 md:items-end md:py-32">
         <div className="md:col-span-8">
           {eyebrow && <p className="mb-6 text-xs font-medium uppercase tracking-[0.18em] text-gold">{eyebrow}</p>}
-          <h2 data-reveal className="font-display text-[length:var(--text-display)] font-medium leading-[0.98] tracking-[-0.035em] text-balance">{title}</h2>
+          <h2 data-reveal className="font-display text-[length:var(--text-display)] font-medium leading-[0.98] tracking-[-0.035em] text-balance [&_.accent]:text-gold"><Accent text={title} /></h2>
         </div>
         <div className="md:col-span-4">
           <p data-reveal className="mb-8 text-lg text-ivory/75">{text}</p>

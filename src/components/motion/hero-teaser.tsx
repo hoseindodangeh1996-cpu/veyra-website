@@ -17,10 +17,13 @@ export function HeroTeaser({
   slides,
   labels,
   sampleLabel,
+  framed = false,
 }: {
   slides: Slide[];
   labels: { label: string; pause: string; play: string };
   sampleLabel: string;
+  /** Inside an image frame (editorial hero): no text over the photo, so only a light grade. */
+  framed?: boolean;
 }) {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -59,13 +62,19 @@ export function HeroTeaser({
         </div>
       ))}
 
-      {/* cinematic grading */}
-      <div aria-hidden className="absolute inset-0 bg-ink/45" />
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-ink via-ink/75 to-ink/10 rtl:bg-gradient-to-l" />
-      <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink to-transparent" />
+      {/* grading */}
+      {framed ? (
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/45 to-transparent" />
+      ) : (
+        <>
+          <div aria-hidden className="absolute inset-0 bg-ink/45" />
+          <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-ink via-ink/75 to-ink/10 rtl:bg-gradient-to-l" />
+          <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink to-transparent" />
+        </>
+      )}
 
       {/* Now-in-the-studio card */}
-      <div className="absolute bottom-24 end-[var(--gutter)] z-10 hidden w-[22rem] border border-line/15 bg-ink/85 p-5 md:block">
+      <div className={`absolute z-10 hidden w-[22rem] border border-line/15 bg-ink/85 p-5 md:block ${framed ? "bottom-6 end-6" : "bottom-24 end-[var(--gutter)]"}`}>
         <div className="flex items-center justify-between text-[0.65rem] uppercase tracking-[0.18em] text-paper/60">
           <span className="flex items-center gap-2">
             <span className="size-1.5 animate-pulse rounded-full bg-signal motion-reduce:animate-none" /> {labels.label}

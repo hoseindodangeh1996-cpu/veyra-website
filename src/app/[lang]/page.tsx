@@ -12,6 +12,7 @@ import { buildMetadata, organizationSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/ui/json-ld";
 import { asset } from "@/lib/asset";
 import { Photo } from "@/components/ui/photo";
+import { Wordmark } from "@/components/ui/logo";
 import { ButtonLink, CtaBand, SectionHeading, ServiceIcon } from "@/components/ui/primitives";
 import { HeroTeaser } from "@/components/motion/hero-teaser";
 import { ProcessTimeline } from "@/components/motion/process-timeline";
@@ -66,25 +67,45 @@ export default async function HomePage({ params }: Props) {
     <>
       <JsonLd data={organizationSchema(lang, d.meta.home.description)} />
 
-      {/* 1 — HERO / STUDIO TEASER */}
-      <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden">
-        <HeroTeaser slides={slides} labels={{ label: d.teaser.label, pause: d.teaser.pause, play: d.teaser.play }} sampleLabel={d.common.samplePhoto} />
-        <div className="container-x relative z-10 flex flex-1 flex-col justify-center pt-[calc(var(--header-h)+3rem)] pb-28">
-          <p className="eyebrow page-in mb-8 !text-paper/70">{d.hero.eyebrow}</p>
-          <h1 className="max-w-5xl font-display text-mega font-extrabold leading-[0.92] tracking-[-0.04em]">
-            {d.hero.title.map((w, i) => (
-              <span key={i} className="hero-word me-[0.22em] last:text-signal" style={{ ["--i" as string]: i }}>
-                <span>{w}</span>
-              </span>
-            ))}
-          </h1>
-          <p className="page-in mt-10 max-w-xl text-lg leading-relaxed text-paper/80 [animation-delay:.6s] md:text-xl">{d.hero.sub}</p>
-          <div className="page-in mt-10 flex flex-wrap gap-3 [animation-delay:.8s]">
-            <ButtonLink href={href("/services")}>{d.hero.ctaPrimary}</ButtonLink>
-            <ButtonLink href={href("/contact")} variant="ghost">{d.hero.ctaSecondary}</ButtonLink>
+      {/* 1 — HERO: big wordmark, full-width studio frame, statement on the end side */}
+      <section className="relative pt-[calc(var(--header-h)+1.25rem)]">
+        <div className="container-x">
+          <div className="page-in text-paper">
+            <Wordmark className="h-auto w-full" title="PIXORA" />
           </div>
         </div>
-        <div className="container-x relative z-10 flex items-end justify-between gap-6 border-t border-line/10 py-6 text-xs uppercase tracking-[0.14em] text-paper/60">
+
+        <div className="container-x mt-6 md:mt-10">
+          <div className="relative aspect-[4/5] overflow-hidden bg-ink-3 sm:aspect-[16/10] lg:aspect-[21/9]">
+            <HeroTeaser framed slides={slides} labels={{ label: d.teaser.label, pause: d.teaser.pause, play: d.teaser.play }} sampleLabel={d.common.samplePhoto} />
+          </div>
+        </div>
+
+        <div className="container-x grid gap-12 pt-14 pb-16 md:grid-cols-12 md:pt-20 md:pb-24">
+          <div className="flex flex-col justify-end gap-8 md:col-span-5">
+            <p className="tag-bracket page-in">{d.hero.eyebrow}</p>
+            <p className="page-in max-w-md text-lg leading-relaxed text-paper/75 [animation-delay:.4s]">{d.hero.sub}</p>
+            <div className="page-in flex flex-wrap gap-3 [animation-delay:.6s]">
+              <ButtonLink href={href("/services")}>{d.hero.ctaPrimary}</ButtonLink>
+              <ButtonLink href={href("/contact")} variant="ghost">{d.hero.ctaSecondary}</ButtonLink>
+            </div>
+          </div>
+          <h1 className="font-display text-[length:clamp(3.2rem,9vw,9.5rem)] font-semibold leading-[0.9] tracking-[-0.045em] md:col-span-7 md:text-end">
+            {d.hero.title.map((w, i) => {
+              const last = i === d.hero.title.length - 1;
+              return (
+                <span key={i}>
+                  {last && <br />}
+                  <span className={`hero-word ${last ? "" : "me-[0.2em]"}`} style={{ ["--i" as string]: i }}>
+                    <span className={last ? "accent pe-[0.08em]" : undefined}>{w}</span>
+                  </span>
+                </span>
+              );
+            })}
+          </h1>
+        </div>
+
+        <div className="container-x flex items-end justify-between gap-6 border-t border-line/15 py-5 text-xs uppercase tracking-[0.14em] text-paper/60">
           <span>{d.hero.location}</span>
           <a href="#studio" className="flex items-center gap-2 hover:text-paper">
             {d.hero.scroll} <ArrowDown className="size-3.5" aria-hidden />
@@ -143,7 +164,7 @@ export default async function HomePage({ params }: Props) {
       {/* 3 — SERVICES (image cards) */}
       <section data-nav="services" className="border-t border-line/10 py-28 md:py-36">
         <div className="container-x">
-          <SectionHeading eyebrow={d.home.servicesEyebrow} title={d.home.servicesTitle} intro={d.home.servicesIntro} />
+          <SectionHeading size="xl" eyebrow={d.home.servicesEyebrow} title={d.home.servicesTitle} intro={d.home.servicesIntro} />
           <div className="mt-16 grid gap-x-4 gap-y-10 md:grid-cols-6">
             {serviceSlugs.map((slug, i) => {
               const s = d.services[slug];
@@ -157,7 +178,7 @@ export default async function HomePage({ params }: Props) {
                   style={{ ["--i" as string]: i }}
                   className={`group block ${i < 2 ? "md:col-span-3" : "md:col-span-2"}`}
                 >
-                  <div className={`relative overflow-hidden rounded-2xl ${i < 2 ? "aspect-[16/11]" : "aspect-[4/3]"}`}>
+                  <div className={`relative overflow-hidden ${i < 2 ? "aspect-[16/11]" : "aspect-[4/3]"}`}>
                     {"photo" in v ? (
                       <Photo id={v.photo} lang={lang} sampleLabel={d.common.samplePhoto} className="absolute inset-0" imgClassName="transition-transform duration-[1.4s] ease-[var(--ease-out-expo)] group-hover:scale-105" />
                     ) : (
@@ -165,12 +186,12 @@ export default async function HomePage({ params }: Props) {
                     )}
                     <div aria-hidden className="absolute inset-0 bg-ink/10 transition-colors duration-500 group-hover:bg-ink/0" />
                     <span className="absolute start-4 top-4 flex items-center gap-2 bg-ink px-3 py-1.5 text-xs text-paper">
-                      <ServiceIcon name={c.icon} className="size-3.5 text-signal" /> {c.index}
+                      <ServiceIcon name={c.icon} className="size-3.5 text-signal" /> <span className="tag-bracket !text-paper">{c.index}</span>
                     </span>
                   </div>
                   <div className="mt-4 flex items-start justify-between gap-4">
                     <p className="max-w-xs text-sm text-paper/55">{s.short}</p>
-                    <h3 className="flex items-center gap-2 text-end font-display text-xl font-medium tracking-[-0.02em] transition-colors group-hover:text-signal md:text-2xl">
+                    <h3 className="flex items-center gap-2 text-end font-display text-2xl font-semibold tracking-[-0.03em] transition-colors group-hover:text-signal md:text-3xl">
                       {s.name}
                       <ArrowUpRight className="size-4 shrink-0 transition-transform group-hover:-translate-y-0.5 rtl:-scale-x-100" aria-hidden />
                     </h3>
@@ -220,12 +241,17 @@ export default async function HomePage({ params }: Props) {
       {/* 6 — SELECTED PROJECTS */}
       <section data-nav="work" className="border-t border-line/10 py-28 md:py-36">
         <div className="container-x">
-          <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-            <SectionHeading eyebrow={d.home.workEyebrow} title={d.home.workTitle} intro={d.home.workText} />
-            <ButtonLink href={href("/work")} variant="ghost">{d.common.viewAll}</ButtonLink>
+          <SectionHeading size="xl" eyebrow={d.home.workEyebrow} title={d.home.workTitle} intro={d.home.workText} className="md:ms-auto md:text-end md:[&_p.max-w-2xl]:ms-auto" />
+          {/* staggered editorial layout: varied widths and vertical offsets */}
+          <div className="mt-20 grid gap-y-16 md:grid-cols-12 md:gap-x-8">
+            {featured.map((p, i) => (
+              <div key={p.slug} className={["md:col-span-7", "md:col-span-4 md:col-start-9 md:mt-48", "md:col-span-5 md:col-start-2 md:-mt-10", "md:col-span-6 md:col-start-7 md:mt-24"][i % 4]}>
+                <ProjectCard project={p} lang={lang} d={d} />
+              </div>
+            ))}
           </div>
-          <div className="mt-20 grid gap-x-8 gap-y-16 md:grid-cols-2">
-            {featured.map((p, i) => <ProjectCard key={p.slug} project={p} lang={lang} d={d} offset={i % 2 === 1} />)}
+          <div className="mt-20 flex md:justify-end">
+            <ButtonLink href={href("/work")} variant="ghost">{d.common.viewAll}</ButtonLink>
           </div>
         </div>
       </section>

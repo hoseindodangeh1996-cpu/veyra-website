@@ -8,7 +8,7 @@ import { getDictionary } from "@/i18n/get-dictionary";
 import { getProject, projects } from "@/content/projects";
 import { breadcrumbSchema, buildMetadata, localePath } from "@/lib/seo";
 import { JsonLd } from "@/components/ui/json-ld";
-import { Breadcrumbs, CtaBand } from "@/components/ui/primitives";
+import { Breadcrumbs, CtaBand, Accent } from "@/components/ui/primitives";
 import { BrowserShot, KindBadge, ProjectCard } from "@/components/sections/project-card";
 
 // All valid slugs are prerendered via generateStaticParams; unknown slugs 404.
@@ -46,7 +46,7 @@ export default async function ProjectPage({ params }: Props) {
         <div className="container-x">
           <Breadcrumbs items={[{ name: d.nav.home, href: href() }, { name: d.nav.work, href: href("/work") }, { name: title }]} />
           <div className="mb-6"><KindBadge kind={p.kind} d={d} /></div>
-          <h1 className="page-in max-w-5xl font-display text-[length:var(--text-display)] font-medium leading-[0.98] tracking-[-0.04em]">{title}</h1>
+          <h1 className="page-in max-w-5xl font-display text-[length:var(--text-display)] font-medium leading-[0.98] tracking-[-0.04em]"><Accent text={title} /></h1>
           <p className="mt-8 max-w-2xl text-xl text-paper/70">{t(p.summary, lang)}</p>
           <dl className="mt-12 grid gap-8 border-t border-line/10 pt-8 sm:grid-cols-4">
             <div>

@@ -21,10 +21,10 @@ function subscribeTheme(cb: () => void) {
   mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   return () => mo.disconnect();
 }
-const getTheme = () => (document.documentElement.dataset.theme === "light" ? "light" : "dark");
+const getTheme = () => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
 
 function ThemeToggle({ labels }: { labels: { light: string; dark: string } }) {
-  const theme = useSyncExternalStore(subscribeTheme, getTheme, () => "dark");
+  const theme = useSyncExternalStore(subscribeTheme, getTheme, () => "light");
   const next = theme === "dark" ? "light" : "dark";
   return (
     <button
@@ -160,7 +160,7 @@ export function Header({
           <div className="group relative">
             <Link
               href={href("/services")}
-              className={`relative flex items-center gap-1 whitespace-nowrap px-2.5 py-2 text-sm transition-colors hover:text-paper ${activeKey === "services" ? "text-paper" : "text-paper/70"}`}
+              className={`relative flex items-center gap-1 whitespace-nowrap px-2.5 py-2 text-[0.78rem] uppercase tracking-[0.12em] transition-colors hover:text-paper ${activeKey === "services" ? "text-paper" : "text-paper/70"}`}
             >
               {underline("services")}
               {nav.services}
@@ -192,7 +192,7 @@ export function Header({
               key={l.p}
               href={href(l.p)}
               aria-current={isActive(l.p) ? "page" : undefined}
-              className={`relative whitespace-nowrap px-2.5 py-2 text-sm transition-colors hover:text-paper ${activeKey === l.p.slice(1) ? "text-paper" : "text-paper/70"}`}
+              className={`relative whitespace-nowrap px-2.5 py-2 text-[0.78rem] uppercase tracking-[0.12em] transition-colors hover:text-paper ${activeKey === l.p.slice(1) ? "text-paper" : "text-paper/70"}`}
             >
               {underline(l.p.slice(1) as NavKey)}
               {l.label}

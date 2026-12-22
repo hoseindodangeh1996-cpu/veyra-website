@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Inter, Inter_Tight, Noto_Sans_Armenian, Vazirmatn } from "next/font/google";
+import { Cormorant_Garamond, Inter, Inter_Tight, Noto_Sans_Armenian, Noto_Serif_Armenian, Vazirmatn } from "next/font/google";
 import "../globals.css";
 import { isLocale, localeMeta, locales, publishedLocales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -13,6 +13,9 @@ import { MotionRoot } from "@/components/motion/motion-root";
 
 // Headline font: Inter Tight — compact neo-grotesque (Latin + Cyrillic). Armenian/Persian fall back to Noto Sans Armenian / Vazirmatn.
 const display = Inter_Tight({ subsets: ["latin", "cyrillic"], weight: ["500", "600", "700", "800"], variable: "--font-display-face", display: "swap" });
+// Editorial accent: an italic serif for one emphasised word per headline (Latin + Cyrillic; Armenian via Noto Serif Armenian).
+const serif = Cormorant_Garamond({ subsets: ["latin", "cyrillic"], weight: ["500", "600"], style: ["italic", "normal"], variable: "--font-serif-face", display: "swap" });
+const serifArmenian = Noto_Serif_Armenian({ subsets: ["armenian"], weight: ["500"], variable: "--font-serif-armenian", display: "swap", preload: false });
 const inter = Inter({ subsets: ["latin", "cyrillic"], variable: "--font-inter", display: "swap" });
 const armenian = Noto_Sans_Armenian({ subsets: ["armenian"], weight: ["400", "500", "700"], variable: "--font-armenian", display: "swap", preload: false });
 const persian = Vazirmatn({ subsets: ["arabic"], weight: ["400", "500", "700"], variable: "--font-persian", display: "swap", preload: false });
@@ -38,12 +41,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#171b1b",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f6f2ea" },
+    { media: "(prefers-color-scheme: dark)", color: "#171b1b" },
+  ],
   colorScheme: "dark light",
 };
 
-/** Runs before paint: applies the saved theme (default dark) and enables reveal animations only when motion is allowed. */
-const motionBootstrap = `(function(){try{var d=document.documentElement;var th=localStorage.getItem('pixora-theme');d.dataset.theme=th==='light'?'light':'dark';if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('reduce-motion')}else{d.classList.add('motion-ok')}}catch(e){}})();`;
+/** Runs before paint: applies the saved theme (default light) and enables reveal animations only when motion is allowed. */
+const motionBootstrap = `(function(){try{var d=document.documentElement;var th=localStorage.getItem('pixora-theme');d.dataset.theme=th==='dark'?'dark':'light';if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('reduce-motion')}else{d.classList.add('motion-ok')}}catch(e){}})();`;
 
 export default async function LocaleLayout({ children, params }: { children: React.ReactNode; params: Promise<{ lang: string }> }) {
   const { lang } = await params;
@@ -57,8 +63,9 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   return (
     <html
       lang={meta.htmlLang}
+      data-theme="light"
       dir={meta.dir}
-      className={`${display.variable} ${inter.variable} ${armenian.variable} ${persian.variable}`}
+      className={`${display.variable} ${serif.variable} ${serifArmenian.variable} ${inter.variable} ${armenian.variable} ${persian.variable}`}
       suppressHydrationWarning
     >
       <head>

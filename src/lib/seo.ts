@@ -113,3 +113,33 @@ export function breadcrumbSchema(items: { name: string; href: string }[]) {
     })),
   };
 }
+
+export function blogPostingSchema({
+  locale,
+  path,
+  title,
+  description,
+  date,
+  author,
+}: {
+  locale: Locale;
+  path: string;
+  title: string;
+  description: string;
+  date: string;
+  author: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: title,
+    description,
+    datePublished: date,
+    dateModified: date,
+    inLanguage: "en",
+    url: absoluteUrl(localePath(locale, path)),
+    mainEntityOfPage: absoluteUrl(localePath(locale, path)),
+    author: { "@type": "Organization", name: author },
+    publisher: { "@id": `${site.url}/#organization` },
+  };
+}

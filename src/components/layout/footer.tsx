@@ -34,6 +34,7 @@ export function Footer({ lang, dict }: { lang: Locale; dict: Dictionary }) {
             {[
               ["/studio", dict.nav.studio],
               ["/work", dict.nav.work],
+              ["/blog", dict.nav.blog],
               ["/about", dict.nav.about],
               ["/contact", dict.nav.contact],
             ].map(([p, label]) => (

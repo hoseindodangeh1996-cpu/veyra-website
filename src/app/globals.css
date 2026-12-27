@@ -182,16 +182,6 @@ body {
   animation: page-in 0.7s var(--ease-out-expo) both;
 }
 
-@keyframes marquee {
-  to { transform: translateX(-50%); }
-}
-.marquee-track {
-  animation: marquee 38s linear infinite;
-}
-[dir="rtl"] .marquee-track {
-  animation-direction: reverse;
-}
-
 @keyframes draw {
   to { stroke-dashoffset: 0; }
 }
@@ -227,6 +217,8 @@ body {
   overflow: hidden;
   vertical-align: top;
   padding-bottom: 0.06em;
+  /* room for the last glyph's edge that tight tracking pushes past the mask (the "e" in "We") */
+  padding-inline-end: 0.08em;
 }
 .hero-word > span {
   display: inline-block;
@@ -276,4 +268,111 @@ body {
   color: var(--color-stone);
   &::before { content: "["; }
   &::after { content: "]"; }
+}
+
+/* Typewriter caret */
+@keyframes caret-blink {
+  0%, 45% { opacity: 1; }
+  50%, 95% { opacity: 0; }
+  100% { opacity: 1; }
+}
+.type-caret {
+  animation: caret-blink 1s steps(1) infinite;
+}
+
+/* ============================================================
+   Glass orbs (process orbit) — tinted glass spheres on the ivory page
+   ============================================================ */
+.orb {
+  position: relative;
+  border-radius: 9999px;
+  isolation: isolate;
+  color: #fff;
+  background:
+    radial-gradient(circle at 32% 26%, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0) 34%),
+    radial-gradient(circle at 70% 84%, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0) 46%),
+    radial-gradient(circle at 50% 42%,
+      color-mix(in oklab, var(--tint) 62%, white 4%) 0%,
+      var(--tint) 58%,
+      color-mix(in oklab, var(--tint) 82%, black 18%) 100%);
+  -webkit-backdrop-filter: blur(6px) saturate(150%);
+  backdrop-filter: blur(6px) saturate(150%);
+  border: 1px solid rgb(255 255 255 / 0.32);
+  box-shadow:
+    inset 0 -12px 24px rgb(0 0 0 / 0.28),
+    inset 0 8px 18px rgb(255 255 255 / 0.2),
+    0 24px 48px -22px color-mix(in oklab, var(--tint) 70%, black 30%);
+}
+/* curved specular rim, like the edge of a lens */
+.orb::before {
+  content: "";
+  position: absolute;
+  inset: 7%;
+  border-radius: inherit;
+  border-top: 1.5px solid rgb(255 255 255 / 0.5);
+  transform: rotate(-20deg);
+  pointer-events: none;
+}
+/* content reads as if seen through a lens */
+.orb-lens {
+  transform: scale(1.08);
+  text-shadow: 0 1px 8px rgb(0 0 0 / 0.3);
+}
+
+/* iOS-style glass for the opened orbit card: mostly clear, heavy blur, bright hairline edge */
+.glass-card {
+  background:
+    linear-gradient(155deg, rgb(255 255 255 / 0.42) 0%, rgb(255 255 255 / 0.16) 45%, rgb(255 255 255 / 0.26) 100%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%) brightness(1.04);
+  backdrop-filter: blur(26px) saturate(185%) brightness(1.04);
+  border: 1px solid rgb(255 255 255 / 0.55);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.85),
+    inset 0 -1px 0 rgb(255 255 255 / 0.25),
+    0 18px 50px -24px rgb(23 27 27 / 0.3);
+}
+
+/* ---------- Blog article typography ---------- */
+.prose-pixora {
+  font-size: 1.125rem;
+  line-height: 1.75;
+  color: color-mix(in oklab, var(--color-paper) 82%, transparent);
+}
+.prose-pixora > * + * { margin-top: 1.15em; }
+.prose-pixora h2 {
+  margin-top: 2.2em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-paper);
+}
+.prose-pixora h3 {
+  margin-top: 1.8em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+  color: var(--color-paper);
+}
+.prose-pixora h2 + *, .prose-pixora h3 + * { margin-top: 0.6em; }
+.prose-pixora strong { color: var(--color-paper); font-weight: 600; }
+.prose-pixora a { color: var(--color-forest); text-decoration: underline; text-underline-offset: 3px; }
+html[data-theme="dark"] .prose-pixora a { color: var(--color-signal); }
+.prose-pixora ul, .prose-pixora ol { padding-inline-start: 1.25em; }
+.prose-pixora ul { list-style: disc; }
+.prose-pixora ol { list-style: decimal; }
+.prose-pixora li + li { margin-top: 0.4em; }
+.prose-pixora li::marker { color: var(--color-signal); }
+.prose-pixora code {
+  font-size: 0.9em;
+  padding: 0.1em 0.35em;
+  border-radius: 0.3em;
+  background: color-mix(in oklab, var(--color-line) 7%, transparent);
+}
+.prose-pixora blockquote {
+  border-inline-start: 2px solid var(--color-signal);
+  padding-inline-start: 1em;
+  font-style: italic;
 }

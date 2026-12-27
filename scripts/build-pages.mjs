@@ -29,6 +29,8 @@ const FORCE_STATIC = '\nexport const dynamic = "force-static";\n';
 const patches = [
   ["src/app/[lang]/services/[slug]/page.tsx", (t) => t.replace(INSTANT, `// ${INSTANT} (static export)`)],
   ["src/app/[lang]/work/[slug]/page.tsx", (t) => t.replace(INSTANT, `// ${INSTANT} (static export)`)],
+  ["src/app/[lang]/blog/[category]/page.tsx", (t) => t.replace(INSTANT, `// ${INSTANT} (static export)`)],
+  ["src/app/[lang]/blog/[category]/[slug]/page.tsx", (t) => t.replace(INSTANT, `// ${INSTANT} (static export)`)],
   ["src/app/robots.ts", (t) => t + FORCE_STATIC],
   ["src/app/sitemap.ts", (t) => t + FORCE_STATIC],
   ["src/app/[lang]/opengraph-image.tsx", (t) => t + FORCE_STATIC],

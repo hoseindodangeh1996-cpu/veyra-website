@@ -8,12 +8,12 @@ import { Wordmark } from "@/components/ui/logo";
 import type { Locale } from "@/i18n/config";
 
 type NavLabels = {
-  home: string; services: string; allServices: string; studio: string; work: string;
+  home: string; services: string; allServices: string; studio: string; work: string; blog: string;
   about: string; contact: string; startProject: string; menu: string; close: string; language: string;
   themeLight: string; themeDark: string;
 };
 
-type NavKey = "services" | "studio" | "work" | "about" | "contact";
+type NavKey = "services" | "studio" | "work" | "blog" | "about" | "contact";
 
 /* ---------- Theme (stored on <html data-theme>, persisted in localStorage) ---------- */
 function subscribeTheme(cb: () => void) {
@@ -125,7 +125,7 @@ export function Header({
     return parts.join("/") || `/${code}`;
   };
   const isActive = (p: string) => pathname === href(p) || pathname.startsWith(href(p) + "/");
-  const pageKey = (["services", "studio", "work", "about", "contact"] as NavKey[]).find((k) => isActive(`/${k}`)) ?? null;
+  const pageKey = (["services", "studio", "work", "blog", "about", "contact"] as NavKey[]).find((k) => isActive(`/${k}`)) ?? null;
   const activeKey: NavKey | null = spy ?? pageKey;
   const underline = (key: NavKey) => (
     <span
@@ -139,6 +139,7 @@ export function Header({
   const links = [
     { p: "/studio", label: nav.studio },
     { p: "/work", label: nav.work },
+    { p: "/blog", label: nav.blog },
     { p: "/about", label: nav.about },
     { p: "/contact", label: nav.contact },
   ];

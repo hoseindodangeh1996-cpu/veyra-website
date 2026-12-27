@@ -26,6 +26,10 @@ const en = {
       description:
         "PIXORA combines branding, content production, technology, marketing and automation to help businesses in Armenia build a stronger market presence.",
     },
+    blog: {
+      title: "Blog — Branding, Content, Web, SEO & Automation | PIXORA",
+      description: "Practical articles from PIXORA on branding, content production, websites, SEO and business automation for businesses in Armenia.",
+    },
     contact: {
       title: "Contact PIXORA — Start a Project",
       description:
@@ -40,6 +44,7 @@ const en = {
     studio: "Studio",
     work: "Work",
     about: "About",
+    blog: "Blog",
     contact: "Contact",
     startProject: "Start a Project",
     menu: "Menu",
@@ -69,6 +74,9 @@ const en = {
   hero: {
     eyebrow: "Creative · Digital · Technology · Growth",
     title: ["We", "Build", "Brands."],
+    // Typewriter: the word at rotateIndex cycles through these (first one = the static title word).
+    rotateIndex: 2,
+    rotating: ["Brands.", "Identities.", "Campaigns.", "Stories.", "Experiences."],
     sub: "From brand identity and content production to digital experiences and intelligent business solutions, we help businesses stand out and grow.",
     ctaPrimary: "Explore Our Services",
     ctaSecondary: "Start a Project",
@@ -417,6 +425,21 @@ const en = {
     contact: "Contact",
     rights: "All rights reserved.",
     placeholderNote: "Contact details are placeholders pending business information.",
+  },
+
+  blog: {
+    eyebrow: "Journal",
+    title: "Notes from the studio.",
+    intro: "Practical articles on building and growing a brand — one blog for each of our five disciplines.",
+    all: "All articles",
+    read: "Read article",
+    minRead: "min read",
+    back: "All articles",
+    empty: "No articles in this category yet.",
+    englishOnly: "Articles are currently published in English.",
+    categoryEyebrow: "Blog",
+    more: "More from this blog",
+    by: "By",
   },
 
   notFound: {

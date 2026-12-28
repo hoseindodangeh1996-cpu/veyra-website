@@ -8,6 +8,14 @@ import { JsonLd } from "@/components/ui/json-ld";
 import { Breadcrumbs, CtaBand, SectionHeading } from "@/components/ui/primitives";
 import { BlogNav } from "@/components/sections/blog-nav";
 import { PostCard } from "@/components/sections/post-card";
+import { StoryFeature } from "@/components/story/story-feature";
+import { developStory } from "@/content/stories/develop";
+import { defineContent } from "@/content/stories/define";
+import { designContent } from "@/content/stories/design";
+import { produceContent } from "@/content/stories/produce";
+import { discoverContent } from "@/content/stories/discover";
+import { growStory } from "@/content/stories/grow";
+import { asset } from "@/lib/asset";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -37,6 +45,17 @@ export default async function BlogPage({ params }: Props) {
             <BlogNav lang={lang} active="all" allLabel={d.blog.all} categories={categories} />
           </div>
           {lang !== "en" && <p className="mt-6 text-sm text-stone">{d.blog.englishOnly}</p>}
+        </div>
+      </section>
+
+      <section className="pb-20">
+        <div className="container-x">
+          <StoryFeature header={discoverContent.header} image={{ src: asset("/work/discover/card.webp"), alt: discoverContent.charts.positioning.alt }} href={href(discoverContent.path)} readLabel={d.blog.read} />
+          <StoryFeature header={defineContent.header} image={{ src: asset("/work/define/card.webp"), alt: defineContent.charts.hierarchy.alt }} href={href(defineContent.path)} readLabel={d.blog.read} />
+          <StoryFeature header={designContent.header} image={{ src: asset("/work/design/card.webp"), alt: designContent.charts.palette.alt }} href={href(designContent.path)} readLabel={d.blog.read} />
+          <StoryFeature header={produceContent.header} image={{ src: asset("/work/produce/card.webp"), alt: produceContent.charts.calendar.alt }} href={href(produceContent.path)} readLabel={d.blog.read} />
+          <StoryFeature header={developStory.header} image={developStory.lead.desktop} href={href(developStory.path)} readLabel={d.blog.read} />
+          <StoryFeature header={growStory.header} image={{ src: asset("/work/grow/card.webp"), alt: growStory.charts.orders.alt }} href={href(growStory.path)} readLabel={d.blog.read} />
         </div>
       </section>
 

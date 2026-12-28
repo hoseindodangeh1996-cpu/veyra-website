@@ -11,14 +11,15 @@ import { asset } from "@/lib/asset";
 type Step = { title: string; text: string };
 
 /** One glass orb per brand-building stage: tint, icon and the service that delivers it. */
-/** Small preview image per stage: sample stock photos are flagged, project screenshots are ours. */
-const stageMeta: { icon: typeof Search; tint: string; service: ServiceSlug; image: string; sample: boolean }[] = [
-  { icon: Search, tint: "#0f3d29", service: "branding-design", image: "/studio/samples/lens.webp", sample: true },
-  { icon: Compass, tint: "#a8823f", service: "branding-design", image: "/studio/samples/designer.webp", sample: true },
-  { icon: PenTool, tint: "#5f726a", service: "branding-design", image: "/studio/samples/logo-sketch.webp", sample: true },
-  { icon: Camera, tint: "#2b3533", service: "content-production", image: "/studio/samples/camera-tripod.webp", sample: true },
-  { icon: Code2, tint: "#1f6b48", service: "web-software-development", image: "/work/shots/newtab.webp", sample: false },
-  { icon: TrendingUp, tint: "#8e6b30", service: "seo-digital-marketing", image: "/work/shots/seo-hub.webp", sample: false },
+/** Small preview image per stage: sample stock photos are flagged, project screenshots are ours.
+ *  `story` is a case-story page the orb opens instead of its service page. */
+const stageMeta: { icon: typeof Search; tint: string; service: ServiceSlug; image: string; sample: boolean; story?: string }[] = [
+  { icon: Search, tint: "#0f3d29", service: "branding-design", image: "/work/discover/card.webp", sample: false, story: "/blog/discover" },
+  { icon: Compass, tint: "#a8823f", service: "branding-design", image: "/work/define/card.webp", sample: false, story: "/blog/define" },
+  { icon: PenTool, tint: "#5f726a", service: "branding-design", image: "/work/design/card.webp", sample: false, story: "/blog/design" },
+  { icon: Camera, tint: "#2b3533", service: "content-production", image: "/work/produce/card.webp", sample: false, story: "/blog/produce" },
+  { icon: Code2, tint: "#1f6b48", service: "web-software-development", image: "/work/develop/hostel-home.webp", sample: false, story: "/blog/develop" },
+  { icon: TrendingUp, tint: "#8e6b30", service: "seo-digital-marketing", image: "/work/grow/card.webp", sample: false, story: "/blog/grow" },
 ];
 
 const SPEED = 0.07; // radians per second (~90 s per lap): calm, not busy
@@ -168,7 +169,7 @@ export function ProcessOrbit({
             }}
           >
             <Link
-              href={`/${lang}/services/${meta.service}`}
+              href={`/${lang}${meta.story ?? `/services/${meta.service}`}`}
               onClick={onClick(i)}
               aria-label={`${num}. ${step.title} — ${step.text} (${serviceNames[meta.service]})`}
               className="relative block rounded-full outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-4 focus-visible:ring-offset-ink"

@@ -173,6 +173,23 @@ body {
   transition: clip-path 1.3s var(--ease-out-expo);
 }
 
+/* Chart draw-in: parts of a [data-reveal] figure grow once it scrolls into view.
+   Transform / opacity only; --i staggers. Without .motion-ok charts are complete. */
+.draw-x,
+.draw-y {
+  transform-box: fill-box;
+}
+.draw-x { transform-origin: left; }
+.draw-y { transform-origin: bottom; }
+.motion-ok [data-reveal]:not([data-in]) .draw-x { transform: scaleX(0); }
+.motion-ok [data-reveal]:not([data-in]) .draw-y { transform: scaleY(0); }
+.motion-ok [data-reveal]:not([data-in]) .draw-fade { opacity: 0; }
+.motion-ok [data-reveal][data-in] :is(.draw-x, .draw-y, .draw-fade) {
+  transition:
+    transform 0.9s var(--ease-out-expo) calc(0.2s + var(--i, 0) * 90ms),
+    opacity 0.7s ease calc(0.2s + var(--i, 0) * 90ms);
+}
+
 /* Page transition: soft fade on route change (template.tsx remounts). */
 @keyframes page-in {
   from { opacity: 0; transform: translateY(12px); }

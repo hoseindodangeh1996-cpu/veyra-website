@@ -15,20 +15,43 @@ export function MotionRoot() {
 
   useEffect(() => {
     if (!document.documentElement.classList.contains("motion-ok")) return;
-    const els = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]:not([data-in])"));
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
           if (e.isIntersecting) {
-            (e.target as HTMLElement).dataset.in = "";
+            (watched.get(e.target) ?? (e.target as HTMLElement)).dataset.in = "";
             io.unobserve(e.target);
           }
         }
       },
       { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
     );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    // A "clip" element is fully clipped until revealed, which the observer counts as
+    // never visible, so its parent is watched instead.
+    const watched = new Map<Element, HTMLElement>();
+    const seen = new WeakSet<Element>();
+    const scan = () => {
+      document.querySelectorAll<HTMLElement>("[data-reveal]:not([data-in])").forEach((el) => {
+        if (seen.has(el)) return;
+        seen.add(el);
+        const target = el.dataset.reveal === "clip" ? (el.parentElement ?? el) : el;
+        watched.set(target, el);
+        io.observe(target);
+      });
+    };
+    scan();
+    // Parts of a page can stream in after this runs (and client navigations swap
+    // content in place), so pick up [data-reveal] elements added later as well.
+    let queued = 0;
+    const mo = new MutationObserver(() => {
+      if (!queued) queued = requestAnimationFrame(() => { queued = 0; scan(); });
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      io.disconnect();
+      mo.disconnect();
+      cancelAnimationFrame(queued);
+    };
   }, [pathname]);
 
   useEffect(() => {

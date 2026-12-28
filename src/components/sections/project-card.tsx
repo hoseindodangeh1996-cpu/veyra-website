@@ -6,17 +6,17 @@ import type { Dictionary } from "@/i18n/get-dictionary";
 import type { Project } from "@/content/projects";
 
 /** Screenshot presented inside a minimal browser window. */
-export function BrowserShot({ src, alt, tone, label, priority = false, sizes = "(min-width: 768px) 50vw, 100vw" }: { src?: string; alt: string; tone: string; label: string; priority?: boolean; sizes?: string }) {
+export function BrowserShot({ src, alt, tone, label, priority = false, sizes = "(min-width: 768px) 50vw, 100vw", ratio = "16/9", position = "top", flat = false }: { src?: string; alt: string; tone?: string; label?: string; priority?: boolean; sizes?: string; ratio?: string; position?: "top" | "bottom"; flat?: boolean }) {
   return (
-    <div className="overflow-hidden border border-line/10 bg-ink-2 shadow-[0_30px_80px_-30px_rgb(0_0_0/0.8)]">
+    <div className={`overflow-hidden border border-line/10 bg-ink-2 ${flat ? "" : "shadow-[0_30px_80px_-30px_rgb(0_0_0/0.8)]"}`}>
       <div className="flex items-center gap-1.5 border-b border-line/10 px-3 py-2" dir="ltr">
         <span className="size-2 rounded-full bg-line/20" />
         <span className="size-2 rounded-full bg-line/20" />
         <span className="size-2 rounded-full bg-signal/80" />
       </div>
-      <div className="relative aspect-[16/9]" style={{ background: tone }}>
+      <div className="relative" style={{ aspectRatio: ratio, background: tone }}>
         {src ? (
-          <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover object-top" />
+          <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className={`object-cover ${position === "bottom" ? "object-bottom" : "object-top"}`} />
         ) : (
           <div className="media-placeholder absolute inset-0 grid place-items-center" style={{ ["--ph-tone" as string]: tone }}>
             <span className="flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-paper/55">

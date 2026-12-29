@@ -14,6 +14,8 @@ import { FloorPlanDemo } from "@/components/story/floor-plan-demo";
 import { StoryScreens } from "@/components/story/story-screens";
 import { StoryShowcase } from "@/components/story/story-showcase";
 import { ProductMosaic } from "@/components/story/product-mosaic";
+import { WorkGallery } from "@/components/story/media-section";
+import { storyMedia } from "@/content/stories/media";
 import { developStory as story } from "@/content/stories/develop";
 
 type Props = { params: Promise<{ lang: string }> };
@@ -47,6 +49,7 @@ export default async function DevelopStoryPage({ params }: Props) {
 
       <article>
         <StoryHeader
+          hero={storyMedia.develop.hero}
           header={story.header}
           breadcrumbs={<Breadcrumbs items={[{ name: d.nav.home, href: href() }, { name: d.nav.blog, href: href("/blog") }, { name: stage }]} />}
           meta={
@@ -63,6 +66,7 @@ export default async function DevelopStoryPage({ params }: Props) {
           <StoryLead lead={story.lead} />
           <StoryFacts facts={story.facts} />
           <StoryChapter chapter={story.chapter} />
+          <WorkGallery media={storyMedia.develop} />
           <FloorPlanDemo plan={story.floorPlan} />
           <StoryScreens screens={story.screens} />
           <StoryShowcase showcase={story.showcase} href={href(story.showcase.link.path)} d={d} />

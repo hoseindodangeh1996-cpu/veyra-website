@@ -13,13 +13,13 @@ type Step = { title: string; text: string };
 /** One glass orb per brand-building stage: tint, icon and the service that delivers it. */
 /** Small preview image per stage: sample stock photos are flagged, project screenshots are ours.
  *  `story` is a case-story page the orb opens instead of its service page. */
-const stageMeta: { icon: typeof Search; tint: string; service: ServiceSlug; image: string; sample: boolean; story?: string }[] = [
-  { icon: Search, tint: "#0f3d29", service: "branding-design", image: "/work/discover/card.webp", sample: false, story: "/blog/discover" },
-  { icon: Compass, tint: "#a8823f", service: "branding-design", image: "/work/define/card.webp", sample: false, story: "/blog/define" },
-  { icon: PenTool, tint: "#5f726a", service: "branding-design", image: "/work/design/card.webp", sample: false, story: "/blog/design" },
-  { icon: Camera, tint: "#2b3533", service: "content-production", image: "/work/produce/card.webp", sample: false, story: "/blog/produce" },
+const stageMeta: { icon: typeof Search; tint: string; service: ServiceSlug; image: string; sample: boolean; story?: string; position?: string }[] = [
+  { icon: Search, tint: "#0f3d29", service: "branding-design", image: "/work/discover/media/g2.webp", position: "center 28%", sample: false, story: "/blog/discover" },
+  { icon: Compass, tint: "#a8823f", service: "branding-design", image: "/work/define/media/g3.webp", position: "center 22%", sample: false, story: "/blog/define" },
+  { icon: PenTool, tint: "#5f726a", service: "branding-design", image: "/work/design/media/hero.webp", position: "center 41%", sample: false, story: "/blog/design" },
+  { icon: Camera, tint: "#2b3533", service: "content-production", image: "/work/produce/media/g5.webp", position: "center 4%", sample: false, story: "/blog/produce" },
   { icon: Code2, tint: "#1f6b48", service: "web-software-development", image: "/work/develop/hostel-home.webp", sample: false, story: "/blog/develop" },
-  { icon: TrendingUp, tint: "#8e6b30", service: "seo-digital-marketing", image: "/work/grow/card.webp", sample: false, story: "/blog/grow" },
+  { icon: TrendingUp, tint: "#8e6b30", service: "seo-digital-marketing", image: "/work/grow/media/g3.webp", position: "center 62%", sample: false, story: "/blog/grow" },
 ];
 
 const SPEED = 0.07; // radians per second (~90 s per lap): calm, not busy
@@ -193,7 +193,7 @@ export function ProcessOrbit({
                 }`}
               >
                 <span className="relative block aspect-[16/9] overflow-hidden">
-                  <Image src={asset(meta.image)} alt="" fill sizes="272px" className="object-cover object-top" />
+                  <Image src={asset(meta.image)} alt="" fill sizes="272px" className="object-cover object-top" style={{ objectPosition: meta.position }} />
                   {meta.sample && (
                     <span className="absolute end-2 bottom-2 rounded-full bg-black/45 px-2 py-0.5 text-[0.55rem] uppercase tracking-[0.12em] text-white/85">Sample</span>
                   )}

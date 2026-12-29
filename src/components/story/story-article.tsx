@@ -8,6 +8,7 @@ import { blogPostingSchema, breadcrumbSchema, localePath } from "@/lib/seo";
 import { JsonLd } from "@/components/ui/json-ld";
 import { Accent, Breadcrumbs } from "@/components/ui/primitives";
 import { StoryHeader } from "@/components/story/story-header";
+import type { StoryMedia } from "@/content/stories/media";
 
 /** Base placement of a chart inside the article grid; pages add their own column span. */
 export const chartAt = "mt-12 min-w-0 md:mt-16 lg:col-span-12";
@@ -35,6 +36,8 @@ export function StoryArticle<K extends string>({
   stage,
   charts,
   tinted,
+  hero,
+  inserts = {},
 }: {
   story: Article<K>;
   lang: Locale;
@@ -44,6 +47,10 @@ export function StoryArticle<K extends string>({
   charts: Record<K, ReactNode>;
   /** the one section set on the darker surface, for rhythm */
   tinted: K;
+  /** faint image behind the header */
+  hero?: StoryMedia["hero"];
+  /** real-work bands, keyed by the index of the section they follow */
+  inserts?: Record<number, ReactNode>;
 }) {
   const href = (p = "") => localePath(lang, p);
 
@@ -62,6 +69,7 @@ export function StoryArticle<K extends string>({
 
       <article>
         <StoryHeader
+          hero={hero}
           header={story.header}
           breadcrumbs={<Breadcrumbs items={[{ name: d.nav.home, href: href() }, { name: d.nav.blog, href: href("/blog") }, { name: stage }]} />}
           meta={
@@ -75,7 +83,7 @@ export function StoryArticle<K extends string>({
           }
         />
         <div lang="en" dir="ltr">
-          {story.sections.map((s) => {
+          {story.sections.map((s, i) => {
             const photo = story.photos.find((p) => p.after === s.h2);
             return (
               <Fragment key={s.h2}>
@@ -106,6 +114,7 @@ export function StoryArticle<K extends string>({
                     </div>
                   </div>
                 )}
+                {inserts[i]}
               </Fragment>
             );
           })}

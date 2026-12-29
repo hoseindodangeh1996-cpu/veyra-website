@@ -173,6 +173,12 @@ body {
   transition: clip-path 1.3s var(--ease-out-expo);
 }
 
+/* Story header backdrop: barely there, a little stronger on the dark surface. */
+.story-hero-img { opacity: 0.14; }
+html[data-theme="dark"] .story-hero-img { opacity: 0.2; }
+/* the Define backdrop is a page of text: soften it so it never competes with the headline */
+.story-hero-img[src*="define"] { filter: blur(7px); }
+
 /* Chart draw-in: parts of a [data-reveal] figure grow once it scrolls into view.
    Transform / opacity only; --i staggers. Without .motion-ok charts are complete. */
 .draw-x,

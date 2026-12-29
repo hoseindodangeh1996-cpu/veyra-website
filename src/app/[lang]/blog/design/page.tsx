@@ -11,6 +11,8 @@ import { SessionsChart } from "@/components/charts/sessions-chart";
 import { SystemChart } from "@/components/charts/system-chart";
 import { TypescaleChart } from "@/components/charts/typescale-chart";
 import { designContent as story } from "@/content/stories/design";
+import { Comparison, LogoWall, WorkGallery } from "@/components/story/media-section";
+import { logos, storyMedia } from "@/content/stories/media";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -25,6 +27,7 @@ export default async function DesignStoryPage({ params }: Props) {
   if (!isLocale(lang)) notFound();
   const d = await getDictionary(lang);
   const c = story.charts;
+  const media = storyMedia.design;
 
   // Each chart sits a little differently, so the page does not repeat itself.
   return (
@@ -34,6 +37,18 @@ export default async function DesignStoryPage({ params }: Props) {
       d={d}
       // "Design" in the visitor's language: the third stage of the brand-building orbit.
       stage={d.home.steps[2].title}
+      hero={media.hero}
+      inserts={{
+        2: <WorkGallery media={media} to={6} />,
+        // after "From sketches to a mark"
+        3: (
+          <>
+            <Comparison data={media.beforeAfter!} />
+            <LogoWall logos={logos} title="Logos we designed" />
+          </>
+        ),
+        7: <WorkGallery media={media} from={6} />,
+      }}
       tinted="directions"
       charts={{
         plan: <SessionsChart chart={c.plan} className={`${chartAt} xl:col-span-10 xl:col-start-2`} />,

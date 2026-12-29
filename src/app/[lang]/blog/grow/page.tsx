@@ -11,6 +11,8 @@ import { OrdersChart } from "@/components/charts/orders-chart";
 import { RoadmapChart } from "@/components/charts/roadmap-chart";
 import { SwotChart } from "@/components/charts/swot-chart";
 import { growStory as story } from "@/content/stories/grow";
+import { WorkGallery } from "@/components/story/media-section";
+import { storyMedia } from "@/content/stories/media";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -25,6 +27,7 @@ export default async function GrowStoryPage({ params }: Props) {
   if (!isLocale(lang)) notFound();
   const d = await getDictionary(lang);
   const c = story.charts;
+  const media = storyMedia.grow;
 
   // Each chart sits a little differently, so the page does not repeat itself.
   return (
@@ -34,6 +37,10 @@ export default async function GrowStoryPage({ params }: Props) {
       d={d}
       // "Grow" in the visitor's language: the last stage of the brand-building orbit.
       stage={d.home.steps[5].title}
+      hero={media.hero}
+      inserts={{
+        1: <WorkGallery media={media} />,
+      }}
       tinted="channels"
       charts={{
         swot: <SwotChart chart={c.swot} className={`${chartAt} xl:col-span-10 xl:col-start-3`} />,

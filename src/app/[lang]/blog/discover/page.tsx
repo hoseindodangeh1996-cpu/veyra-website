@@ -11,6 +11,8 @@ import { PlanChart } from "@/components/charts/plan-chart";
 import { PositioningChart } from "@/components/charts/positioning-chart";
 import { ReasonsChart } from "@/components/charts/reasons-chart";
 import { discoverContent as story } from "@/content/stories/discover";
+import { WorkGallery } from "@/components/story/media-section";
+import { storyMedia } from "@/content/stories/media";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -25,6 +27,7 @@ export default async function DiscoverStoryPage({ params }: Props) {
   if (!isLocale(lang)) notFound();
   const d = await getDictionary(lang);
   const c = story.charts;
+  const media = storyMedia.discover;
 
   // Each chart sits a little differently, so the page does not repeat itself.
   return (
@@ -34,6 +37,10 @@ export default async function DiscoverStoryPage({ params }: Props) {
       d={d}
       // "Discover" in the visitor's language: the first stage of the brand-building orbit.
       stage={d.home.steps[0].title}
+      hero={media.hero}
+      inserts={{
+        1: <WorkGallery media={media} />,
+      }}
       tinted="journey"
       charts={{
         plan: <PlanChart chart={c.plan} className={chartAt} />,

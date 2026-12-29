@@ -11,6 +11,8 @@ import { PrioritiesChart } from "@/components/charts/priorities-chart";
 import { SessionsChart } from "@/components/charts/sessions-chart";
 import { StatementChart } from "@/components/charts/statement-chart";
 import { defineContent as story } from "@/content/stories/define";
+import { WorkGallery } from "@/components/story/media-section";
+import { storyMedia } from "@/content/stories/media";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -25,6 +27,7 @@ export default async function DefineStoryPage({ params }: Props) {
   if (!isLocale(lang)) notFound();
   const d = await getDictionary(lang);
   const c = story.charts;
+  const media = storyMedia.define;
 
   // Each chart sits a little differently, so the page does not repeat itself.
   return (
@@ -34,6 +37,10 @@ export default async function DefineStoryPage({ params }: Props) {
       d={d}
       // "Define" in the visitor's language: the second stage of the brand-building orbit.
       stage={d.home.steps[1].title}
+      hero={media.hero}
+      inserts={{
+        1: <WorkGallery media={media} />,
+      }}
       tinted="canvas"
       charts={{
         plan: <SessionsChart chart={c.plan} className={`${chartAt} xl:col-span-10 xl:col-start-2`} />,

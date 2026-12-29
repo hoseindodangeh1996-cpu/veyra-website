@@ -16,6 +16,7 @@ import { produceContent } from "@/content/stories/produce";
 import { discoverContent } from "@/content/stories/discover";
 import { growStory } from "@/content/stories/grow";
 import { asset } from "@/lib/asset";
+import { storyMedia } from "@/content/stories/media";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -50,12 +51,12 @@ export default async function BlogPage({ params }: Props) {
 
       <section className="pb-20">
         <div className="container-x">
-          <StoryFeature header={discoverContent.header} image={{ src: asset("/work/discover/card.webp"), alt: discoverContent.charts.positioning.alt }} href={href(discoverContent.path)} readLabel={d.blog.read} />
-          <StoryFeature header={defineContent.header} image={{ src: asset("/work/define/card.webp"), alt: defineContent.charts.hierarchy.alt }} href={href(defineContent.path)} readLabel={d.blog.read} />
-          <StoryFeature header={designContent.header} image={{ src: asset("/work/design/card.webp"), alt: designContent.charts.palette.alt }} href={href(designContent.path)} readLabel={d.blog.read} />
-          <StoryFeature header={produceContent.header} image={{ src: asset("/work/produce/card.webp"), alt: produceContent.charts.calendar.alt }} href={href(produceContent.path)} readLabel={d.blog.read} />
+          <StoryFeature header={discoverContent.header} image={{ src: asset("/work/discover/media/g2.webp"), alt: storyMedia.discover.gallery.items.find((i) => i.src.endsWith("/g2.webp"))?.alt ?? discoverContent.header.title, position: "center 28%" }} href={href(discoverContent.path)} readLabel={d.blog.read} />
+          <StoryFeature header={defineContent.header} image={{ src: asset("/work/define/media/g3.webp"), alt: storyMedia.define.gallery.items.find((i) => i.src.endsWith("/g3.webp"))?.alt ?? defineContent.header.title, position: "center 22%" }} href={href(defineContent.path)} readLabel={d.blog.read} />
+          <StoryFeature header={designContent.header} image={{ src: asset("/work/design/media/hero.webp"), alt: storyMedia.design.gallery.items.find((i) => i.src.endsWith("/hero.webp"))?.alt ?? designContent.header.title, position: "center 41%" }} href={href(designContent.path)} readLabel={d.blog.read} note="We design logos and full brand identities" />
+          <StoryFeature header={produceContent.header} image={{ src: asset("/work/produce/media/g5.webp"), alt: storyMedia.produce.gallery.items.find((i) => i.src.endsWith("/g5.webp"))?.alt ?? produceContent.header.title, position: "center 4%" }} href={href(produceContent.path)} readLabel={d.blog.read} />
           <StoryFeature header={developStory.header} image={developStory.lead.desktop} href={href(developStory.path)} readLabel={d.blog.read} />
-          <StoryFeature header={growStory.header} image={{ src: asset("/work/grow/card.webp"), alt: growStory.charts.orders.alt }} href={href(growStory.path)} readLabel={d.blog.read} />
+          <StoryFeature header={growStory.header} image={{ src: asset("/work/grow/media/g3.webp"), alt: storyMedia.grow.gallery.items.find((i) => i.src.endsWith("/g3.webp"))?.alt ?? growStory.header.title, position: "center 62%" }} href={href(growStory.path)} readLabel={d.blog.read} />
         </div>
       </section>
 

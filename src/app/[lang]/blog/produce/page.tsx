@@ -11,6 +11,8 @@ import { PillarsChart } from "@/components/charts/pillars-chart";
 import { PipelineChart } from "@/components/charts/pipeline-chart";
 import { ShootdayChart } from "@/components/charts/shootday-chart";
 import { produceContent as story } from "@/content/stories/produce";
+import { Comparison, Videos, WorkGallery } from "@/components/story/media-section";
+import { storyMedia } from "@/content/stories/media";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -25,6 +27,7 @@ export default async function ProduceStoryPage({ params }: Props) {
   if (!isLocale(lang)) notFound();
   const d = await getDictionary(lang);
   const c = story.charts;
+  const media = storyMedia.produce;
 
   // Each chart sits a little differently, so the page does not repeat itself.
   return (
@@ -34,6 +37,14 @@ export default async function ProduceStoryPage({ params }: Props) {
       d={d}
       // "Produce" in the visitor's language: the fourth stage of the brand-building orbit.
       stage={d.home.steps[3].title}
+      hero={media.hero}
+      inserts={{
+        0: <WorkGallery media={media} to={6} />,
+        3: <WorkGallery media={media} from={6} />,
+        4: <Videos data={media.videos!} />,
+        // after "Edit, approve, publish"
+        6: <Comparison data={media.beforeAfter!} />,
+      }}
       tinted="assets"
       charts={{
         pillars: <PillarsChart chart={c.pillars} className={`${chartAt} xl:col-span-10 xl:col-start-3`} />,
